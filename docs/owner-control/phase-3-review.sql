@@ -1,13 +1,26 @@
 -- Phase 3 review candidate. Apply with phases 1 and 2 only after staging.
 -- Protect automatic award paths; owner simulations are NOT implemented yet.
 begin;
-create function geoarmy_owner_private.is_owner_twitch(p_twitch text,p_login text)
+-- Authority is by verified Twitch ID only. Never pass a caller-supplied login as authority.
+create function geoarmy_owner_private.is_owner_twitch(p_twitch text)
 returns boolean language sql stable security invoker set search_path='' as $$
 select exists(select 1 from geoarmy_owner_private.owner_account o join public.profiles p on p.id=o.profile_id
-where (p_twitch is not null and p.twitch_id::text=p_twitch) or
-(p_login is not null and lower(btrim(p_login))=lower(p.twitch_login))) $$;
-revoke all on function geoarmy_owner_private.is_owner_twitch(text,text) from public,anon,authenticated;
-grant execute on function geoarmy_owner_private.is_owner_twitch(text,text) to service_role;
+where p_twitch ~ '^[0-9]{1,20}$' and p.twitch_id::text=p_twitch) $$;
+revoke all on function geoarmy_owner_private.is_owner_twitch(text) from public,anon,authenticated;
+grant execute on function geoarmy_owner_private.is_owner_twitch(text) to service_role;
+create function public.ga_owner_by_twitch_v1(p_twitch_id text)
+returns boolean language sql stable security invoker set search_path='' as $$
+select geoarmy_owner_private.is_owner_twitch(p_twitch_id) $$;
+revoke all on function public.ga_owner_by_twitch_v1(text) from public,anon,authenticated;
+grant execute on function public.ga_owner_by_twitch_v1(text) to service_role;
+-- Compatibility for exclusion of historical entries with no Twitch ID.
+-- Resolve through stored profiles; not an authorization or identity assertion.
+create function geoarmy_owner_private.excluded_legacy_candidate(p_twitch text,p_login text)
+returns boolean language sql stable security invoker set search_path='' as $$
+select geoarmy_owner_private.is_owner_twitch(p_twitch) or
+(p_twitch is null and exists(select 1 from public.profiles p join geoarmy_owner_private.owner_account o on o.profile_id=p.id
+where lower(p.twitch_login)=lower(btrim(p_login)))) $$;
+revoke all on function geoarmy_owner_private.excluded_legacy_candidate(text,text) from public,anon,authenticated;
 CREATE OR REPLACE FUNCTION public.service_record_winner(p_twitch_login text, p_currency_code text, p_amount numeric, p_event text, p_idempotency_key text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -48,7 +61,9 @@ begin
     raise exception 'idempotency_key es obligatorio';
   end if;
 
-  if geoarmy_owner_private.is_owner_twitch(null,v_login) then raise exception 'owner_ineligible' using errcode='42501'; end if;
+  -- Legacy login input: resolve against stored identity before any award or replay.
+  -- A service must verify the winner's Twitch ID upstream before selection.
+  if geoarmy_owner_private.excluded_legacy_candidate(null,v_login) then raise exception 'owner_ineligible' using errcode='42501'; end if;
   if v_currency not in ('VBUCKS', 'OWCOINS', 'PAYPAL_USD') then
     raise exception 'Tipo de recompensa no permitido para ganador: %', v_currency;
   end if;
@@ -123,6 +138,7 @@ begin
     into v_profile
     from public.profiles
     where lower(twitch_login) = v_login;
+    if geoarmy_owner_private.is_owner(v_profile.id) then raise exception 'owner_ineligible' using errcode='42501'; end if;
   end if;
 
   insert into public.winner_records (
@@ -634,7 +650,7 @@ CREATE OR REPLACE FUNCTION geo_awards_2026.finalists(p_category text)
  SET search_path TO ''
 AS $function$
 select 'm:'||f.login,f.login,coalesce(d.display_name,f.login),d.avatar,f.twitch_id
-from geo_awards_2026.fixed f left join geo_awards_2026.directory() d on d.twitch_id=f.twitch_id where f.category=p_category and not geoarmy_owner_private.is_owner_twitch(f.twitch_id,f.login)
+from geo_awards_2026.fixed f left join geo_awards_2026.directory() d on d.twitch_id=f.twitch_id where f.category=p_category and not geoarmy_owner_private.excluded_legacy_candidate(f.twitch_id,f.login)
 union all
 select d.k,d.login,d.display_name,d.avatar,d.twitch_id from geo_awards_2026.directory() d
 join (select b.candidate,rank() over(order by count(*) desc) pos from geo_awards_2026.ballots b
@@ -672,8 +688,8 @@ declare cfg geo_awards_2026.settings%rowtype; cat record; j text; begin
    insert into geo_awards_2026.winners(category,candidate,login,display_name,twitch_id,avatar,metric,source,coverage)
    select cat.code,k,login,display_name,twitch_id,avatar,val,'Registros GEO ARMY',case when cat.code='streak' then 'Rachas disponibles desde 11 oct 2026' else 'XP y misiones disponibles desde 27 ago 2026' end from r where pos=1;
   else
-   if not exists(select 1 from geo_awards_2026.external_inputs e where e.category=cat.code and not geoarmy_owner_private.is_owner_twitch(e.twitch_id,e.login)) then continue; end if;
-   with q as (select e.*,dense_rank() over(order by value desc) pos from geo_awards_2026.external_inputs e where e.category=cat.code and not geoarmy_owner_private.is_owner_twitch(e.twitch_id,e.login))
+   if not exists(select 1 from geo_awards_2026.external_inputs e where e.category=cat.code and not geoarmy_owner_private.excluded_legacy_candidate(e.twitch_id,e.login)) then continue; end if;
+   with q as (select e.*,dense_rank() over(order by value desc) pos from geo_awards_2026.external_inputs e where e.category=cat.code and not geoarmy_owner_private.excluded_legacy_candidate(e.twitch_id,e.login))
    insert into geo_awards_2026.winners(category,candidate,login,display_name,twitch_id,avatar,metric,source,coverage)
    select cat.code,'e:'||q.login,q.login,coalesce(d.display_name,q.login),q.twitch_id,d.avatar,q.value,q.source,q.coverage from q left join geo_awards_2026.directory() d on d.twitch_id=q.twitch_id where q.pos=1;
   end if;
