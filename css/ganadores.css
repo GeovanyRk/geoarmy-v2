@@ -390,3 +390,10 @@
   .gw-counter { padding: 12px 24px; }
   .gw-counter-label { letter-spacing: .1em; }
 }
+
+/* Historial de resultados: las pérdidas no se cuentan como premios. */
+.gw-row.gw-row-loss .gw-row-prize { color: #ff777f; }
+.gw-result-filters { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:-.65rem auto 1.25rem; }
+.gw-result-filters button { color:#d9d2e8; background:rgba(15,13,24,.75); border:1px solid rgba(240,192,74,.30); border-radius:20px; padding:8px 16px; font:inherit; font-size:.85rem; cursor:pointer; }
+.gw-result-filters button[aria-pressed="true"] { color:#ffd45e; border-color:#ffd45e; background:rgba(240,192,74,.10); }
+.gw-result-filters button:focus-visible { outline:2px solid #ffd45e; outline-offset:2px; }
