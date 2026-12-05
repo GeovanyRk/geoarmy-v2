@@ -1,20 +1,4 @@
-// =====================================================================
-// SALÓN DE GANADORES — Geo Army.
-// Única fuente de datos: la vista pública de Supabase `public_winners`
-// (columnas: id, usuario, prize_label, currency_code, amount, event,
-// won_at). NO se consulta winner_records ni ningún dato histórico.
-// NO se usa ganadores.json ni service_role — solo la config pública
-// (window.GEOARMY_SUPABASE_URL / GEOARMY_SUPABASE_ANON_KEY) que ya usa
-// el resto del sitio, protegida por RLS del lado de Supabase.
-//
-// FOTOS DEL PODIO Y EL HISTORIAL (solo presentación): se leen de la vista pública
-// gw_winner_avatars_v1 (winner_id -> avatar_url, puede ser null). Se
-// relacionan SOLO por winner_id === public_winners.id (nunca por nombre),
-// con consultas agrupadas. Si no hay foto, la imagen
-// falla, la consulta no responde, o el mismo ganador tiene fotos distintas
-// y no se puede saber cuál corresponde, se conserva la silueta y el resto
-// de la página funciona igual. No altera podio, contador, historial ni buscador.
-// =====================================================================
+// Public read-only game results: wins and applied Grinch losses. Podium counts wins only.
 (function () {
   'use strict';
 
@@ -54,6 +38,7 @@
   var CURRENCY_LABELS = { VBUCKS: 'V-Bucks', OWCOINS: 'OW Coins', PAYPAL_USD: 'USD', GCOIN: 'G-Coins' };
 
   function prizeLabel(row) {
+    if (row.result_kind === 'loss') return '−' + Math.abs(Number(row.amount)).toLocaleString('en-US') + ' ' + (CURRENCY_LABELS[row.currency_code] || row.currency_code || '');
     if (row.prize_label && String(row.prize_label).trim()) return String(row.prize_label).trim();
     var label = CURRENCY_LABELS[row.currency_code] || row.currency_code || '';
     var cantidad = typeof row.amount === 'number' ? row.amount.toLocaleString() : (row.amount != null ? row.amount : '');
@@ -129,6 +114,7 @@
   }
 
   var ALL_ROWS = [];
+  var RESULT_FILTER = 'all';
   // La clave es el id del premio, nunca el nombre visible del ganador.
   var HISTORY_AVATARS = Object.create(null);
 
@@ -141,7 +127,7 @@
     }
     list.innerHTML = rows.map(function (r) {
       return (
-        '<div class="gw-row">' +
+        '<div class="gw-row' + (r.result_kind === 'loss' ? ' gw-row-loss' : '') + '">' +
           '<span class="gw-row-user">' +
             '<span class="gw-row-avatar" aria-hidden="true" data-winner-id="' + esc(r.id) + '"></span>' +
             '<span class="gw-row-name">' + esc(r.usuario || '') + '</span>' +
@@ -160,10 +146,10 @@
   function applyFiltro() {
     var input = $('gwSearch');
     var q = input ? input.value.trim().toLowerCase() : '';
-    if (!q) { renderHistory(ALL_ROWS); return; }
     var filtradas = ALL_ROWS.filter(function (r) {
+      if (RESULT_FILTER !== 'all' && r.result_kind !== RESULT_FILTER) return false;
       var texto = ((r.usuario || '') + ' ' + prizeLabel(r) + ' ' + (r.event || '')).toLowerCase();
-      return texto.indexOf(q) > -1;
+      return !q || texto.indexOf(q) > -1;
     });
     renderHistory(filtradas);
   }
@@ -180,7 +166,6 @@
   // FOTOS DEL PODIO -- ver nota de cabecera. Nada de aquí puede romper la
   // página: cualquier fallo deja la silueta que ya trae el HTML.
   // ===================================================================
-  var AVATAR_TIMEOUT_MS = 6000;
 
   // Misma clave de agrupación que computePodium (usuario en minúsculas, sin espacios).
   function groupKey(u) { return String(u || '').toLowerCase().trim(); }
@@ -234,76 +219,18 @@
     });
   }
 
-  async function cargarFotosHistorial(sb, rows) {
-    var vistos = Object.create(null);
-    var ids = [];
-    rows.forEach(function (r) {
-      if (r.id == null || vistos[String(r.id)]) return;
-      vistos[String(r.id)] = true;
-      ids.push(r.id);
+  function cargarFotos(rows, top3) {
+    rows.forEach(function(r) {
+      var url = safeAvatarUrl(r.avatar_url);
+      if (url) HISTORY_AVATARS[String(r.id)] = url;
     });
-    // Lotes acotados mantienen pequeñas las URLs de consulta y permiten
-    // mostrar las fotos disponibles aunque falle otro lote.
-    for (var i = 0; i < ids.length; i += 80) {
-      try {
-        var res = await withTimeout(
-          sb.from('gw_winner_avatars_v1').select('winner_id, avatar_url').in('winner_id', ids.slice(i, i + 80)),
-          AVATAR_TIMEOUT_MS
-        );
-        if (res.error) throw res.error;
-        (res.data || []).forEach(function (a) {
-          if (!a || a.winner_id == null) return;
-          var url = safeAvatarUrl(a.avatar_url);
-          if (url) HISTORY_AVATARS[String(a.winner_id)] = url;
-        });
-        // El buscador podría haber cambiado mientras llegaban las fotos.
-        pintarFotosHistorial();
-      } catch (e) {
-        console.warn('[ganadores] no se pudieron cargar algunas fotos del historial; se conserva la silueta', e);
-      }
-    }
-  }
-
-  async function cargarFotosPodio(sb, rows, top3) {
-    try {
-      if (!top3.length) return;
-      // Ids de premios (public_winners.id) de cada uno de los 3 grupos del podio.
-      var idsPorGrupo = top3.map(function (g) {
-        var k = groupKey(g.usuario);
-        return rows
-          .filter(function (r) { return r.id != null && groupKey(r.usuario) === k; })
-          .map(function (r) { return r.id; });
-      });
-      var todos = [].concat.apply([], idsPorGrupo);
-      if (!todos.length) return;
-
-      // UNA sola consulta para los 3 puestos (no una por registro).
-      var res = await withTimeout(
-        sb.from('gw_winner_avatars_v1').select('winner_id, avatar_url').in('winner_id', todos),
-        AVATAR_TIMEOUT_MS
-      );
-      if (res.error) throw res.error;
-      var porId = {};
-      (res.data || []).forEach(function (a) {
-        if (a && a.winner_id != null) porId[String(a.winner_id)] = a.avatar_url;
-      });
-
-      top3.forEach(function (g, i) {
-        var urls = [];
-        idsPorGrupo[i].forEach(function (id) {
-          var u = safeAvatarUrl(porId[String(id)]);
-          if (u && urls.indexOf(u) === -1) urls.push(u);
-        });
-        if (urls.length === 1) {
-          setSlotPhoto($('gwSlot' + (i + 1)), urls[0]); // top3[i] <-> gwSlot(i+1), igual que renderPodium
-        } else if (urls.length > 1) {
-          console.warn('[ganadores] "' + g.usuario + '" tiene ' + urls.length +
-            ' fotos distintas entre sus premios; no se puede saber cuál corresponde, se conserva la silueta');
-        }
-      });
-    } catch (e) {
-      console.warn('[ganadores] no se pudieron cargar las fotos del podio; se conserva la silueta', e);
-    }
+    pintarFotosHistorial();
+    top3.forEach(function(g,i) {
+      var urls = rows.filter(function(r) { return r.result_kind === 'win' && groupKey(r.usuario) === groupKey(g.usuario); })
+        .map(function(r) { return safeAvatarUrl(r.avatar_url); })
+        .filter(function(u,j,a) { return u && a.indexOf(u) === j; });
+      if (urls.length === 1) setSlotPhoto($('gwSlot' + (i+1)), urls[0]);
+    });
   }
 
   async function cargar() {
@@ -315,23 +242,23 @@
     }
     try {
       var res = await withTimeout(
-        sb.from('public_winners')
-          .select('id, usuario, prize_label, currency_code, amount, event, won_at')
+        sb.from('public_game_results_v1')
+          .select('id, usuario, prize_label, currency_code, amount, event, won_at, result_kind, avatar_url')
           .order('won_at', { ascending: false }),
         12000
       );
       if (res.error) throw res.error;
       var rows = res.data || [];
       ALL_ROWS = rows;
-      var top3 = computePodium(rows);
+      var wins = rows.filter(function(r) { return r.result_kind === 'win'; });
+      var top3 = computePodium(wins);
       renderPodium(top3);
-      renderCounter(rows.length);
-      renderHistory(rows);
+      renderCounter(wins.length);
+      applyFiltro();
       // Las fotos se piden DESPUÉS de pintar todo y sin bloquear nada.
-      cargarFotosPodio(sb, rows, top3);
-      cargarFotosHistorial(sb, rows);
+      cargarFotos(rows, top3);
     } catch (e) {
-      console.error('[ganadores] error cargando public_winners', e);
+      console.error('[ganadores] error cargando public_game_results_v1', e);
       mostrarError();
     }
   }
@@ -339,6 +266,13 @@
   document.addEventListener('DOMContentLoaded', function () {
     var search = $('gwSearch');
     if (search) search.addEventListener('input', applyFiltro);
+    document.querySelectorAll('[data-gw-result-filter]').forEach(function(button) {
+      button.addEventListener('click', function() {
+        RESULT_FILTER = button.getAttribute('data-gw-result-filter');
+        document.querySelectorAll('[data-gw-result-filter]').forEach(function(b) { b.setAttribute('aria-pressed', String(b === button)); });
+        applyFiltro();
+      });
+    });
     cargar();
   });
 })();
