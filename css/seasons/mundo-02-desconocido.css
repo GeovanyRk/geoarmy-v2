@@ -1,0 +1,92 @@
+/* Mundo 02, teaser de enero 2027. Aislado de Mundo 01, 03 y las capas históricas. */
+#gaWorld02Closed[hidden] { display: none !important; }
+html:not([data-ga-season="enero-2027"]) #gaWorld02Closed { display: none !important; }
+.v3-world-slide-02 .ga-unknown-world {
+  --ga-unknown-size: 300px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  text-align: center;
+  flex: 0 0 auto;
+  width: var(--ga-unknown-size);
+  max-width: 100%;
+  color: #e8e5f4;
+}
+@media (min-width: 1701px) {
+  .v3-world-slide-02 .ga-unknown-world { --ga-unknown-size: 460px; }
+}
+@media (max-width: 1300px) {
+  .v3-world-slide-02 .ga-unknown-world { --ga-unknown-size: min(300px, 74vw); }
+}
+.ga-unknown-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  animation: gaUnknownFloat 7s ease-in-out infinite;
+}
+.ga-unknown-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 15%;
+  background: radial-gradient(ellipse, #8860d538 0%, #43266a24 48%, transparent 75%);
+  border-radius: 50%;
+  filter: blur(17px);
+  animation: gaUnknownGlow 7s ease-in-out infinite;
+}
+.ga-unknown-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.18) drop-shadow(0 0 12px #8f5cff30);
+}
+.ga-unknown-copy { margin-top: -1.5%; padding: 0 5px 5px; }
+.ga-unknown-eyebrow {
+  color: #b2a4d0;
+  font: 600 10px/1.4 'Orbitron', 'Space Grotesk', sans-serif;
+  letter-spacing: .19em;
+  margin: 0 0 6px;
+}
+.ga-unknown-copy h3 {
+  color: #e9e5f7;
+  font: 700 clamp(15px, 1.3vw, 21px)/1.3 'Space Grotesk', sans-serif;
+  letter-spacing: .04em;
+  margin: 0 0 9px;
+}
+.ga-unknown-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #8d79b966;
+  background: #191529;
+  border-radius: 99px;
+  color: #c9bbec;
+  font: 600 10px/1.2 'Inter', sans-serif;
+  letter-spacing: .12em;
+}
+.ga-unknown-status svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes gaUnknownFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes gaUnknownGlow {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga-unknown-art, .ga-unknown-art::before { animation: none; }
+}

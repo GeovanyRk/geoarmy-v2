@@ -7,7 +7,7 @@
   <meta name="description" content="Cuartel general de la comunidad GeoArmy. Streams de Fortnite y Overwatch con Geovannyrk en Twitch."/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <!-- Temporadas: tema estacional central (ver js/geoarmy-season.js) -->
-<script src="js/geoarmy-season.js?v=4"></script>
+<script src="js/geoarmy-season.js?v=20270101-world02"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css"/>
   <!-- Google Analytics -->
@@ -26,7 +26,13 @@
   <link rel="stylesheet" href="css/geoarmy-guide.css?v=3"/>
   <link rel="stylesheet" href="css/index-racha.css?v=1"/>
   <!-- Portada navideña V1 (solo pruebas): tema activado por la clase ga-theme-christmas en <body> -->
-  <link rel="stylesheet" href="css/christmas-home.css?v=6"/>
+  <script>
+    if (window.GeoArmySeason?.id === 'navidad-2026') {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = 'css/christmas-home.css?v=6'; document.head.appendChild(l);
+    }
+  </script>
+  <link rel="stylesheet" href="css/seasons/mundo-02-desconocido.css?v=20270101"/>
 
   <style>
     /* Correcciones móviles del inicio */
@@ -538,6 +544,7 @@
              (después del cambio a horario estándar, UTC-05:00). El servidor
              mantiene independiente el control de compras, misiones y premios. -->
         <div class="v3-world-slide v3-world-slide-02">
+          <template id="gaLegacyWorld02">
           <div class="v3-world-locked world-02-coming-soon" data-reveal
                data-unlock-iso="2026-11-03T19:00:00-05:00"
                id="wlOnePieceWorld" aria-label="Mundo 02 — Próximamente">
@@ -553,6 +560,26 @@
               <span class="world-02-open-sub">Explorar el mundo pirata →</span>
             </a>
           </div>
+          </template>
+          <script>
+            if (['original','navidad-2026'].includes(window.GeoArmySeason?.id)) {
+              const legacy = document.getElementById('gaLegacyWorld02');
+              legacy.before(legacy.content.cloneNode(true));
+            }
+          </script>
+          <section id="gaWorld02Closed" class="ga-unknown-world" aria-label="Mundo 02 — Mundo desconocido, próximamente" hidden>
+            <div class="ga-unknown-art">
+              <img src="assets/mundo-02/mundo-desconocido-900.webp" alt="Planeta oscuro de roca fracturada, con resplandores violetas" width="900" height="900" loading="lazy" decoding="async"/>
+            </div>
+            <div class="ga-unknown-copy">
+              <p class="ga-unknown-eyebrow">MUNDO 02</p>
+              <h3>MUNDO DESCONOCIDO</h3>
+              <span class="ga-unknown-status">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                PRÓXIMAMENTE
+              </span>
+            </div>
+          </section>
           <section id="gaNewYearLab" aria-label="Mundo 02 — Año Nuevo 2027, laboratorio" hidden>
             <p class="ga-ny-kicker">GEO ARMY PRESENTA</p>
             <h2 class="ga-ny-title">El comienzo de una nueva era</h2>
@@ -620,7 +647,7 @@
       </details>
       <aside id="gaNyPersonal" role="status" hidden><p id="gaNyPersonalText"></p></aside>
       <div id="gaSeasonLab" hidden><label for="gaSeasonSelect">Temporada de pruebas</label>
-        <select id="gaSeasonSelect"><option value="reset">Laboratorio (predeterminado)</option><option value="auto">Calendario oficial</option><option value="original">Original</option><option value="navidad-2026">Navidad 2026</option><option value="ano-nuevo-2027">Año Nuevo 2027 (vista previa)</option></select>
+        <select id="gaSeasonSelect"><option value="reset">Laboratorio (predeterminado)</option><option value="auto">Calendario oficial</option><option value="original">Original</option><option value="navidad-2026">Navidad 2026</option><option value="ano-nuevo-2027">Año Nuevo 2027 (vista previa)</option><option value="enero-2027">Enero 2027 · Mundo desconocido</option></select>
       </div>
     </section>
 
@@ -974,6 +1001,11 @@
     if(awardsPin){
       // Solo laboratorio: el modo calendario respeta el 1 de diciembre.
       awardsPin.hidden=season==='ano-nuevo-2027' || (window.GeoArmySeason.selection==='auto' && Date.now()<Date.parse('2026-12-01T00:00:00-05:00'));
+    }
+    if(season==='enero-2027'){
+      var january=document.getElementById('gaWorld02Closed');
+      if(january)january.hidden=false;
+      return;
     }
     if(season!=='ano-nuevo-2027') return;
     var lab=document.getElementById('gaNewYearLab');

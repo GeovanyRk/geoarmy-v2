@@ -29,7 +29,7 @@
   /* ===================== CONFIGURACIÓN (único punto de cambio) ===================== */
   var CONFIG = {
     mode: 'manual',          // 'manual' = usa "active" · 'auto' = elige por fechas (campos from/until de SEASONS)
-    active: 'ano-nuevo-2027', // temporada de trabajo en el laboratorio
+    active: 'enero-2027', // temporada de trabajo en el laboratorio
     allowUrlPreview: true    // permite ?season=<id> para previsualizar (solo en esa pestaña)
   };
 
@@ -39,7 +39,9 @@
     'navidad-2026':   { ready: true,  label: 'Navidad 2026',   bodyClass: 'ga-theme-christmas',
                         from: '2026-12-01T00:00:00-05:00', until: '2026-12-26T00:00:00-05:00' },
     'ano-nuevo-2027': { ready: true, label: 'Año Nuevo 2027 (laboratorio)', bodyClass: 'ga-theme-newyear',
-                        from: '2026-12-26T00:00:00-05:00', until: '2027-01-01T02:00:00-05:00' }
+                        from: '2026-12-26T00:00:00-05:00', until: '2027-01-01T02:00:00-05:00' },
+    'enero-2027': { ready: true, label: 'Enero 2027 · Mundo desconocido',
+                        from: '2027-01-01T02:00:00-05:00', until: '2027-02-01T00:00:00-05:00' }
   };
 
   /* Archivos de cada tema (rutas relativas a la raíz del sitio).
@@ -56,7 +58,8 @@
       core:   [], // El arte definitivo se incorporará tras su aprobación.
       native: [],
       guide:  null
-    }
+    },
+    'enero-2027': { core: [], native: [], guide: null }
   };
 
   /* Lista blanca de páginas y su perfil:
@@ -117,8 +120,8 @@
     function selectionAt(t){
       if(choice==='auto'||(!choice&&CONFIG.mode==='auto'))return officialAt(t);
       if(choice&&SEASONS[choice])return choice;
-      // El laboratorio abre en Año Nuevo por defecto hasta el cierre.
-      return t>=END?'original':CONFIG.active;
+      // El modo manual de v2 permite revisar enero antes del corte oficial.
+      return CONFIG.active;
     }
     var now=Date.now(),id=selectionAt(now);
     var exclusive=id==='ano-nuevo-2027'&&(choice!=='auto'&&CONFIG.mode!=='auto'||choice==='ano-nuevo-2027'||now>=EXCLUSIVE);
@@ -197,8 +200,8 @@
         return;
       }
       if (def.bodyClass) body.classList.add(def.bodyClass);
-      // No reutilizar nieve, guirnaldas ni esquinas navideñas en Año Nuevo.
-      if (id === 'ano-nuevo-2027') return;
+      // No reutilizar nieve, guirnaldas ni esquinas fuera de Navidad.
+      if (id !== 'navidad-2026') return;
       if (profile === 'native') {
         /* La portada ya enlaza su CSS; si faltara, se añade */
         (theme.native || []).forEach(function (h) {
