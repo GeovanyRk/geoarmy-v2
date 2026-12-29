@@ -1,0 +1,22 @@
+/* Enero: mantener las señales de estado de cada misión. */
+html[data-ga-season="enero-2027"] .ms4 {
+  --ms-orange:#58ecff; --ms-gold:#91faff; --ms-violet:#ea71ff;
+  --ms-panel:var(--nc-panel); --ms-card:linear-gradient(135deg,#14223c,#150e2b);
+  --ms-mute:#cbcfea;
+}
+html[data-ga-season="enero-2027"] .ms4 .ms-hero-grid { background-image:linear-gradient(#63efff12 1px,transparent 1px),linear-gradient(90deg,#63efff12 1px,transparent 1px); }
+html[data-ga-season="enero-2027"] .ms4 .ms4-planet { background:radial-gradient(circle at 50% 8%,#18caff33,#8647ff17 38%,transparent 72%); }
+html[data-ga-season="enero-2027"] .ms4 .ms4-emblem { content:url("../../logo.png"); object-fit:contain; filter:drop-shadow(0 0 12px #43eeff77); }
+html[data-ga-season="enero-2027"] .ms4 .ms-title {
+  background:linear-gradient(100deg,#68faff,#f4f6ff 47%,#ff76de);
+  background-clip:text; -webkit-background-clip:text; color:transparent;
+  -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 13px #905dff50);
+}
+html[data-ga-season="enero-2027"] .ms4 :is(.ms-eyebrow,.ms-ranking-link,.ms4-bar-pct,#msProgressText) { color:#83faff; text-shadow:0 0 12px #53dfff45; }
+html[data-ga-season="enero-2027"] .ms4 :is(.ms-hero-stats,.ms4-tile,.ms-state,.ms-plus-daily) { border-color:var(--nc-line); box-shadow:0 8px 26px #04041955; }
+html[data-ga-season="enero-2027"] .ms4 .ms-plus-daily { background:var(--nc-panel); }
+html[data-ga-season="enero-2027"] .ms4 .ms-bar-fill { background:var(--nc-edge); }
+html[data-ga-season="enero-2027"] .ms4 .ms-group[data-group="daily"] { --grp:#61efff; }
+html[data-ga-season="enero-2027"] .ms4 .ms-group[data-group="community"] { --grp:#ff80e6; }
+html[data-ga-season="enero-2027"] .ms4 .ms-group[data-group="special"] { --grp:#bd95ff; }
+html[data-ga-season="enero-2027"] .ms4 .ms-login-btn { background:var(--nc-cta); color:#090820; }
