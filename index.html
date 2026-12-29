@@ -328,6 +328,18 @@
 </script>
   <link rel="stylesheet" href="css/plus-pin.css"/>
   <link rel="stylesheet" href="css/seasons/ano-nuevo-2027-home.css?v=9"/>
+<link rel="stylesheet" href="css/seasons/neon-home.css"/>
+<script>
+    // Seleccionar el arte antes de descargar imágenes de otra temporada.
+    function gaRenderSeasonArt(slot) {
+      const neon = slot.previousElementSibling;
+      const classic = neon.previousElementSibling;
+      const selected = window.GeoArmySeason?.id === 'enero-2027' ? neon : classic;
+      slot.before(selected.content.cloneNode(true));
+      classic.remove();
+      neon.remove();
+    }
+  </script>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -345,10 +357,12 @@
       <div class="ga-xmas-garland"><i class="ga-gl-a"></i><i class="ga-gl-b"></i></div>
     </div>
     <div class="v3-stars"></div>
-    <img src="nebula-tl.webp" alt="" class="v3-nebula v3-nebula-tl"/>
+    <template><img src="nebula-tl.webp" alt="" class="v3-nebula v3-nebula-tl"/>
     <img src="nebula-tr.webp" alt="" class="v3-nebula v3-nebula-tr"/>
     <img src="nebula-bl.webp" alt="" class="v3-nebula v3-nebula-bl"/>
-    <img src="nebula-br.webp" alt="" class="v3-nebula v3-nebula-br"/>
+    <img src="nebula-br.webp" alt="" class="v3-nebula v3-nebula-br"/></template>
+        <template></template>
+        <script>gaRenderSeasonArt(document.currentScript)</script>
 
     <!-- NAV -->
     <nav class="v3-nav">
@@ -422,10 +436,12 @@
         <div class="v3-world-slide v3-world-slide-main">
         <div class="v3-globe-col">
         <div class="v3-globe-wrap" data-reveal>
-        <picture>
+        <template><picture>
           <source srcset="geo-army-globe.webp" type="image/webp">
           <img src="geo-army-globe.jpg" alt="Geo Army" width="900" height="1200" loading="eager"/>
-        </picture>
+        </picture></template>
+        <template><picture><img src="assets/neon/tierra.webp" alt="GEO ARMY" width="840" height="840" fetchpriority="high"/></picture></template>
+        <script>gaRenderSeasonArt(document.currentScript)</script>
 
         <!-- Nav en forma de marcadores sobre el planeta -->
         <!-- Posiciones ajustadas por COMPOSICIÓN, no por simetría matemática:
@@ -569,7 +585,7 @@
           </script>
           <section id="gaWorld02Closed" class="ga-unknown-world" aria-label="Mundo 02 — Mundo desconocido, próximamente" hidden>
             <div class="ga-unknown-art">
-              <img src="assets/mundo-02/mundo-desconocido-900.webp" alt="Planeta oscuro de roca fracturada, con resplandores violetas" width="900" height="900" loading="lazy" decoding="async"/>
+              <img src="assets/neon/roca.webp" alt="Planeta rocoso con anillo magenta" width="900" height="900" loading="lazy" decoding="async"/>
             </div>
             <div class="ga-unknown-copy">
               <p class="ga-unknown-eyebrow">MUNDO 02</p>
@@ -624,7 +640,10 @@
         <!-- Mundo 03: bloqueado, próximo evento (decorativo por ahora) -->
         <div class="v3-world-slide v3-world-slide-03">
         <div class="v3-world-locked" data-reveal>
-          <img src="world-03.jpg" alt="Mundo 03 — Próximamente" class="v3-world-planet-img" loading="lazy"/>
+          <template><img src="world-03.jpg" alt="Mundo 03 — Próximamente" class="v3-world-planet-img" loading="lazy"/></template>
+        <template><div class="ga-city"><img src="assets/neon/ciudad.webp" width="840" height="840" alt="Rascacielos de neón"/>
+          <p>EVENTO DE TEMPORADA</p><h3>NEON CITY</h3></div></template>
+        <script>gaRenderSeasonArt(document.currentScript)</script>
         </div>
         </div>
       </div>
@@ -647,7 +666,7 @@
       </details>
       <aside id="gaNyPersonal" role="status" hidden><p id="gaNyPersonalText"></p></aside>
       <div id="gaSeasonLab" hidden><label for="gaSeasonSelect">Temporada de pruebas</label>
-        <select id="gaSeasonSelect"><option value="reset">Laboratorio (predeterminado)</option><option value="auto">Calendario oficial</option><option value="original">Original</option><option value="navidad-2026">Navidad 2026</option><option value="ano-nuevo-2027">Año Nuevo 2027 (vista previa)</option><option value="enero-2027">Enero 2027 · Mundo desconocido</option></select>
+        <select id="gaSeasonSelect"><option value="reset">Laboratorio (predeterminado)</option><option value="auto">Calendario oficial</option><option value="original">Original</option><option value="navidad-2026">Navidad 2026</option><option value="ano-nuevo-2027">Año Nuevo 2027 (vista previa)</option><option value="enero-2027">Enero 2027 · Neon City</option></select>
       </div>
     </section>
 

@@ -1,0 +1,27 @@
+html[data-ga-season="enero-2027"] .v3-page {
+  background: #030311 url("../../assets/neon/fondo.webp") center / 100% 100% no-repeat;
+}
+html[data-ga-season="enero-2027"] .v3-globe-wrap picture img {
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  mask-image: none;
+}
+html[data-ga-season="enero-2027"] .ga-unknown-art img { filter: none; }
+html[data-ga-season="enero-2027"] .v3-world-slide-03 .v3-world-locked {
+  height: auto;
+  opacity: 1;
+}
+.ga-city { width: 94%; text-align: center; color: white; }
+.ga-city img { display: block; width: 100%; height: auto; }
+.ga-city p { margin: 14px 0 4px; font: bold 10px/1.4 system-ui; letter-spacing: .15em; color: #faaaff; }
+.ga-city h3 { margin: 0; font: 800 20px/1.2 system-ui; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .ga-city img { transition: transform .45s ease; }
+  .ga-city:hover img { transform: translateY(-5px) scale(1.035); }
+}
+@media (max-width: 760px) {
+  html[data-ga-season="enero-2027"] .v3-page { background-size: 150% 100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-ga-season="enero-2027"] :is(.v3-world-locked,.v3-globe-wrap,.ga-unknown-art,.v3-stars) { animation: none; }
+}
