@@ -40,8 +40,8 @@
                         from: '2026-12-01T00:00:00-05:00', until: '2026-12-26T00:00:00-05:00' },
     'ano-nuevo-2027': { ready: true, label: 'Año Nuevo 2027 (laboratorio)', bodyClass: 'ga-theme-newyear',
                         from: '2026-12-26T00:00:00-05:00', until: '2027-01-01T02:00:00-05:00' },
-    'enero-2027': { ready: true, label: 'Enero 2027 · Mundo desconocido',
-                        from: '2027-01-01T02:00:00-05:00', until: '2027-02-01T00:00:00-05:00' }
+    'enero-2027': { ready: true, label: 'NEON EMPIRE · Enero y febrero 2027',
+                        from: '2027-01-02T00:00:00-05:00', until: '2027-03-01T00:00:00-05:00' }
   };
 
   /* Archivos de cada tema (rutas relativas a la raíz del sitio).
