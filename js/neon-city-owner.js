@@ -1,38 +1,38 @@
-// Solo visibilidad en beta. El VPS valida la cuenta mediante OAuth de Twitch.
 (() => {
   'use strict';
   const host = document.querySelector('.v3-world-slide-03 .v3-world-locked');
+  if (!host || host.dataset.neonBound) return;
+  host.dataset.neonBound = '1';
   const sb = window.GeoArmyAccount?.client;
-  if (!host || !sb?.auth) return;
   const city = host.querySelector('.ga-city');
   const link = document.createElement('a');
+  link.className = 'ga-neon-pin';
   link.referrerPolicy = 'no-referrer';
-  link.style.cssText = 'display:grid;justify-items:center;width:100%;color:#87faff;text-decoration:none;pointer-events:auto;border-radius:16px';
+  link.innerHTML = '<span class="v3-marker-label">NEON CITY</span><span class="v3-marker-icon"><img src="assets/neon/neon-city-256.png" alt="" width="46" height="46"></span>';
+  const mount = city || host;
+  const caption = city?.querySelector('p') || document.createElement('p');
+  if (!city) host.append(caption);
   function paint(owner) {
-    if (!owner) {
-      link.removeAttribute('href');
-      if (city) {
-        if (link.isConnected) link.replaceWith(city);
-        city.querySelector('p').textContent = '🔒 PRÓXIMAMENTE';
-      } else link.remove();
-      return;
-    }
+    link.remove();
+    caption.textContent = '🔒 PRÓXIMAMENTE';
+    if (!owner) return;
     const ended = Date.now() >= Date.parse('2027-03-01T00:00:00-05:00');
-    link.href = 'https://geoarmy.duckdns.org/neon-city/owner/';
-    link.setAttribute('aria-label',ended ? 'Consultar NEON CITY' : 'Entrar a NEON CITY');
-    if (city) {
-      city.querySelector('p').textContent = ended ? 'CONSULTAR CIUDAD ↗' : 'ENTRAR A LA CIUDAD ↗';
-      if (!link.isConnected) { city.replaceWith(link); link.append(city); }
-    } else {
-      link.textContent = link.getAttribute('aria-label');
-      if (!link.isConnected) host.append(link);
-    }
+    link.href = new URL('neon-city/', document.baseURI).href;
+    link.setAttribute('aria-label', ended ? 'Consultar NEON CITY' : 'Entrar a NEON CITY');
+    caption.textContent = ended ? 'CONSULTAR CIUDAD' : 'ENTRAR A LA CIUDAD';
+    mount.append(link);
   }
+  paint(false);
+  if (!sb?.auth) return;
   let revision = 0, timer;
-  function refresh() {
-    const id = ++revision;
+  function reset() {
+    ++revision;
     clearTimeout(timer);
     paint(false);
+  }
+  function refresh() {
+    reset();
+    const id = revision;
     timer = setTimeout(async () => {
       try {
         const session = await sb.auth.getSession();
@@ -45,10 +45,8 @@
       } catch { if (id === revision) paint(false); }
     }, 0);
   }
-  sb.auth.onAuthStateChange(event => {
-    if (event === 'SIGNED_OUT') { ++revision; clearTimeout(timer); paint(false); }
-    else refresh();
-  });
+  sb.auth.onAuthStateChange(event => event === 'SIGNED_OUT' ? reset() : refresh());
+  window.addEventListener('pagehide',reset);
   window.addEventListener('pageshow',event => { if (event.persisted) refresh(); });
   window.addEventListener('online',refresh);
   refresh();
