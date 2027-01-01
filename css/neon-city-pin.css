@@ -1,5 +1,5 @@
-.v3-world-slide-03 [data-neon-bound], .v3-world-slide-03 .ga-city { position: relative; }
-.v3-world-slide-03 .ga-neon-pin {
+#gaWorld02Closed[data-neon-bound], #gaWorld02Closed .ga-city { position: relative; }
+#gaWorld02Closed .ga-neon-pin {
   position:absolute; z-index:3; left:50%; top:48%; transform:translate(-50%,-50%);
   display:flex; align-items:center; justify-content:center; width:52px; height:52px;
   border-radius:50%; pointer-events:auto; touch-action:manipulation; text-decoration:none;
