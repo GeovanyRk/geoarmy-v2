@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script defer src="js/geoarmy-season.js?v=20261201"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Ranking Geo Army — GeoArmy</title>
   <meta name="description" content="Ranking oficial de la comunidad Geo Army: tu rango, tu XP, tu posición y el leaderboard global."/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- Temporadas: tema estacional central (ver js/geoarmy-season.js) -->
-<script src="js/geoarmy-season.js?v=20270101-world02"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css"/>
   <!-- Google Analytics -->
@@ -20,7 +19,7 @@
   </script>
   <!-- Mi Geo Army: cuentas (Supabase Auth + Twitch) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="js/geoarmy-config.js"></script>
+  <script src="js/geoarmy-config.js?v=20261204-salada"></script>
   <!-- Esta página sigue el estilo nuevo (V3), no el estilo viejo del resto del sitio -->
   <link rel="stylesheet" href="css/v3-theme.css"/>
 
@@ -628,18 +627,26 @@
     .rk-top-1 .rk-top-fig::before, .rk-profile-shell[data-state="loading"] { animation: none; }
     .rk-row, .rk-row--elite, .rk-btn, .rk-missions-btn, .rk-ln-disc .rk-ladder-badge, .rk-bar-fill { transition: none; }
   }
+  /* SALADO: distinción visual, independiente del rango y los cosméticos. */
+  .rk-salado-line { display:flex; align-items:center; gap:6px; min-width:0; }
+  .rk-salado-line .rk-row-name, .rk-salado-line .rk-top-name { min-width:0; }
+  .rk-top-salado-line { justify-content:center; width:100%; }
+  .rk-top-salado-line .rk-top-name { padding:0; }
+  .rk-salado-tag { display:inline-block; flex:none; box-sizing:border-box; padding:2px 7px; border:1px solid #65A30D; border-radius:4px; background:#19290C; color:#A3E635; font:700 10px/1.2 var(--rk-ff-body); letter-spacing:.25px; white-space:nowrap; box-shadow:0 0 5px rgba(101,163,13,.28); }
+  @media (max-width:600px) { .rk-salado-line { gap:4px; } .rk-salado-tag { padding:1px 4px; font-size:9px; } }
   </style>
   <!-- Cosméticos (marco VIP) + ajuste móvil aprobado de las filas del ranking. Después del <style> para poder afinarlo.
        Se pide SIN bloquear la página (media="print" y se activa al cargar): si el servidor tarda o no responde, el ranking se dibuja igual. -->
   <link rel="stylesheet" href="css/geoarmy-cosmetics.css?v=2" media="print" onload="this.media='all'"/>
   <noscript><link rel="stylesheet" href="css/geoarmy-cosmetics.css?v=2"/></noscript>
-  <link rel="stylesheet" href="css/seasons/neon-community.css?v=1"/>
+  <script defer src="js/navidad-perfiles-2026.js?v=20261201"></script>
+  <script src="js/neon-calendar-2027.js?v=2" data-neon-page="ranking"></script>
 </head>
 <body>
 
   <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
 
-  <div class="v3-page neon-interior rk-page" style="min-height:100vh;">
+  <div class="v3-page rk-page" style="min-height:100vh;">
     <div class="v3-stars"></div>
 
     <!-- NAV -->
@@ -925,6 +932,15 @@
       return { avatar: avatar, flag: flag, badge: badge, rankNameTxt: rankNameTxt, cosCls: cos.cls, cosFrame: cos.frame, cosSr: cos.sr };
     }
 
+    function saladoName(row, p, top) {
+      var tag = top ? 'div' : 'span';
+      var name = '<' + tag + ' class="' + (top ? 'rk-top-name' : 'rk-row-name') + '">' + esc(row.display_name || 'Miembro') + p.cosSr + '</' + tag + '>';
+      if (row.is_salado !== true) return name;
+      var label = row.salado_label === 'SALADA' ? 'SALADA' : 'SALADO';
+      return '<div class="rk-salado-line' + (top ? ' rk-top-salado-line' : '') + '">' + name +
+        '<span class="rk-salado-tag" title="Miembro activo con menos de 3 victorias de azar registradas en los últimos 60 días. Distinción visual.">' + label + '</span></div>';
+    }
+
     function renderTop3(rows) {
       var el = document.getElementById('rkTop3');
       if (!el) return;
@@ -939,7 +955,7 @@
               '<div class="rk-top-medal"><span class="rk-top-hash">#</span>' + esc(pos) + '</div>' +
             '</div>' +
             p.badge +
-            '<div class="rk-top-name">' + esc(row.display_name || 'Miembro') + p.cosSr + '</div>' +
+            saladoName(row, p, true) +
             '<div class="rk-top-rankname">' + p.rankNameTxt + '</div>' +
             '<div class="rk-top-xp">' + Number(row.xp || 0).toLocaleString() + ' XP</div>' +
             '<div class="rk-top-ped" aria-hidden="true"><span class="rk-top-pednum">' + esc(pos) + '</span></div>' +
@@ -963,7 +979,7 @@
             '<div class="rk-row-pos">#' + esc(row.position) + '</div>' +
             '<span class="rk-row-ava">' + p.avatar + p.flag + p.cosFrame + '</span>' + p.badge +
             '<div class="rk-row-id">' +
-              '<span class="rk-row-name">' + esc(row.display_name || 'Miembro') + p.cosSr + '</span>' +
+              saladoName(row, p, false) +
               '<span class="rk-row-rankname">' + p.rankNameTxt + '</span>' +
             '</div>' +
             '<div class="rk-row-xp">' + Number(row.xp || 0).toLocaleString() + ' XP</div>' +
@@ -1040,7 +1056,10 @@
     // mi-geoarmy.html para el mismo propósito -- no es un dato nuevo ni
     // inventado.
     // ===================================================================
+    var myRankGeneration = 0;
     async function loadMyRank(sb) {
+      var generation = ++myRankGeneration;
+      function current() { return generation === myRankGeneration; }
       var heroCard = document.getElementById('rkMyRank');
       var progSection = document.getElementById('rkProgressSection');
       var posCard = document.getElementById('rkMyPosCard');
@@ -1058,10 +1077,42 @@
 
       try {
         var sessionRes = await sb.auth.getSession();
+        if (!current()) return;
         var session = sessionRes.data && sessionRes.data.session;
         if (!session) { hideAll('guest'); return; }
 
+        // Mismo permiso de Owner que Mi Geo Army. Distinción visual únicamente.
+        var owner = false;
+        try {
+          var ownerRes = await sb.rpc('ga_is_my_owner_v1');
+          owner = !ownerRes.error && ownerRes.data === true;
+        } catch (e) { /* Si no se confirma, se muestra el rango real. */ }
+        if (!current()) return;
+        if (owner) {
+          var ownerBadge = document.getElementById('rkMyBadge');
+          var ownerName = ranks ? ranks.rankName('LEGENDARY') : 'Legendario';
+          if (ownerBadge) {
+            ownerBadge.src = ranks ? ranks.rankBadgeUrl('LEGENDARY') : 'rank-badges/legendary.png';
+            ownerBadge.alt = ownerName;
+            ownerBadge.hidden = false;
+          }
+          document.getElementById('rkMyName').textContent = ownerName;
+          document.getElementById('rkMyXp').textContent = 'Completado';
+          var ownerPos = document.getElementById('rkMyPos');
+          ownerPos.classList.add('is-empty');
+          ownerPos.textContent = 'Propietario · Fuera de competición';
+          if (progSection) progSection.hidden = false;
+          document.getElementById('rkProgressBlock').hidden = true;
+          document.getElementById('rkMaxBlock').hidden = false;
+          if (posCard) posCard.hidden = true;
+          markLadderCurrent(null);
+          heroCard.hidden = false;
+          setProfileState('member');
+          return;
+        }
+
         var res = await sb.rpc('my_rank_summary');
+        if (!current()) return;
         if (res.error) {
           console.warn('[ranking] no se pudo leer my_rank_summary()', res.error);
           hideAll('error');
@@ -1158,7 +1209,7 @@
             // no devuelve el nombre del perfil.
             sb.from('profiles').select('display_name').eq('id', session.user.id).single()
               .then(function (profRes) {
-                if (profRes && !profRes.error && profRes.data && profRes.data.display_name) {
+                if (current() && profRes && !profRes.error && profRes.data && profRes.data.display_name) {
                   nameEl.textContent = profRes.data.display_name;
                 }
               })
@@ -1168,6 +1219,7 @@
 
         markLadderCurrent(row.current_code);
       } catch (e) {
+        if (!current()) return;
         console.warn('[ranking] error cargando my_rank_summary()', e);
         hideAll('error');
       }
@@ -1193,7 +1245,11 @@
       loadRanking(sb);
       if (sb) {
         loadMyRank(sb);
-        sb.auth.onAuthStateChange(function () { loadMyRank(sb); });
+        sb.auth.onAuthStateChange(function () {
+          ++myRankGeneration; // Invalidar lecturas de una sesión anterior antes de repintar.
+          document.getElementById('rkMyRank').hidden = true;
+          setTimeout(function () { loadMyRank(sb); }, 0);
+        });
       } else {
         setProfileState('error');
       }
