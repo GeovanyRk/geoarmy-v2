@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script src="js/geoarmy-season.js?v=20261223-exclusive"></script>
+  <link rel="stylesheet" href="css/seasons/ano-nuevo-2027-home.css?v=20261222"/>
+  <link rel="stylesheet" href="css/metas-pin.css?v=20261223-1"/>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="preload" as="image" href="assets/navidad/planeta-santa-fase-01.webp" fetchpriority="high"/>
   <title>GeoArmy — Comunidad de Geovannyrk</title>
+  <link rel="icon" type="image/png" href="logo.png?v=20261204"/>
+  <link rel="apple-touch-icon" href="logo.png?v=20261204"/>
   <meta name="description" content="Cuartel general de la comunidad GeoArmy. Streams de Fortnite y Overwatch con Geovannyrk en Twitch."/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- Temporadas: tema estacional central (ver js/geoarmy-season.js) -->
-<script src="js/geoarmy-season.js?v=20270102-empire"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css"/>
   <!-- Google Analytics -->
@@ -23,16 +27,9 @@
   <!-- Tema V3 (espacial/holográfico) — antes vivía inline aquí, ahora es un archivo
        compartido para poder reusarlo en mi-geoarmy.html y páginas nuevas -->
   <link rel="stylesheet" href="css/v3-theme.css"/>
+  <link rel="stylesheet" href="css/mundo-03-portal.css?v=20261205"/>
   <link rel="stylesheet" href="css/geoarmy-guide.css?v=3"/>
   <link rel="stylesheet" href="css/index-racha.css?v=1"/>
-  <!-- Portada navideña V1 (solo pruebas): tema activado por la clase ga-theme-christmas en <body> -->
-  <script>
-    if (window.GeoArmySeason?.id === 'navidad-2026') {
-      const l = document.createElement('link');
-      l.rel = 'stylesheet'; l.href = 'css/christmas-home.css?v=6'; document.head.appendChild(l);
-    }
-  </script>
-  <link rel="stylesheet" href="css/seasons/mundo-02-desconocido.css?v=20270101"/>
 
   <style>
     /* Correcciones móviles del inicio */
@@ -41,16 +38,6 @@
       .ga-dropdown{ right:auto; left:0; max-width:min(260px, calc(100vw - 32px)); }
     }
 
-    /* Awards: marcador de gala con laureles, fuera del globo. */
-    .v3-planet-nav a.ga-awards-pin{z-index:5;--mx:112%;--my:18.1%}
-    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup,.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__cup,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__cup{position:relative;width:58px;height:70px;background:none!important;border:0!important;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 9px #ffc65d99);animation:gaAwardsOrbit 3.2s ease-in-out infinite}
-    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup svg{width:100%;height:100%;display:block;overflow:visible}
-    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__label{position:absolute;top:calc(100% + 3px);left:50%;margin:0;order:0;opacity:1;transform:translateX(-50%);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;color:#ffe5a6;background:#24190eeb;border:1px solid #e6ba6599;font-weight:800}
-    .v3-planet-nav a.ga-awards-pin:focus-visible{outline:2px solid #ffe5a6;outline-offset:4px;border-radius:12px}
-    @keyframes gaAwardsOrbit{0%,100%{filter:drop-shadow(0 0 7px #ffc65d88)}50%{filter:drop-shadow(0 0 14px #ffc65dcc)}}
-    @media(max-width:1300px){.v3-planet-nav a.ga-awards-pin{--mx:108%}}
-    @media(max-width:560px){.v3-planet-nav a.ga-awards-pin{--mx:104%;--my:20%}.v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup,.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__cup,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__cup{width:42px;height:51px}.v3-planet-nav a.ga-awards-pin .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__label{font-size:0;padding:2px 5px;top:calc(100% + 3px)}.v3-planet-nav a.ga-awards-pin .ga-awards-pin__label:after{content:"AWARDS";font-size:8px;letter-spacing:.04em}}
-    @media(prefers-reduced-motion:reduce){.v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup{animation:none}}
     /* Pin de Streamer vs Viewer */
     .v3-planet-nav a.svv-pin .svv-pin-icon,
     .v3-planet-nav a.svv-pin:hover .svv-pin-icon,
@@ -76,6 +63,25 @@
       }
     }
 
+    /* La Arena: evento finalizado, pin sin enlace ni acciones. */
+    .v3-planet-nav a.svv-pin[aria-disabled="true"] .svv-pin-icon{
+      position:relative; transform:none; box-shadow:none;
+    }
+    .svv-pin[aria-disabled="true"] .svv-pin-vs{
+      filter:grayscale(.85) brightness(.65);
+    }
+    .v3-planet-nav a.svv-pin[aria-disabled="true"] .v3-marker-label{
+      opacity:1; transform:none; text-align:center;
+      color:#e0e5ef; border-color:#8390a380; background:#111827ef;
+    }
+    .svv-pin-closed-label{display:block;font-size:8px;letter-spacing:.06em;color:#f4cf87;}
+    .svv-pin-lock{
+      position:absolute; right:0; bottom:3px; display:grid; place-items:center;
+      width:25px; height:25px; border-radius:50%; color:#f4cf87;
+      background:#101827; border:1px solid #f4cf87; box-shadow:0 2px 8px #0009;
+    }
+    @media(max-width:560px){.svv-pin-lock{width:22px;height:22px;}}
+    
     /* Mundo 02: el teaser solo se sustituye al llegar el 3 nov 2026, 19:00 ET.
        La apertura económica REAL sigue controlada por Supabase. */
     .v3-world-slide-02 .world-02-coming-soon{
@@ -137,35 +143,7 @@
       object-fit:contain;
       filter:none;
     }
-    /* Año Nuevo: soporte de laboratorio, no arte final. */
-    html:not([data-ga-season="navidad-2026"]) .ga-xmas-fx,
-    html:not([data-ga-season="navidad-2026"]) .ga-xmas-glow{display:none!important;}
-    #gaSeasonLab[hidden],#gaNewYearLab[hidden],#gaNewYearServices[hidden],#gaNyPlusLink[hidden],#gaAwardsPin[hidden]{display:none!important;}
-    /* Vista central del 31 de diciembre: laboratorio sin fecha; no copiar esta
-       activación a producción. Conserva DOM, rutas y funcionalidades originales. */
-    html[data-ga-ny-exclusive="1"] #v3WorldRow > .v3-world-slide-main,
-    html[data-ga-ny-exclusive="1"] #v3WorldRow > .v3-world-slide-03,
-    html[data-ga-ny-exclusive="1"] .v3-world-hint{display:none!important;}
-    html[data-ga-ny-exclusive="1"] #v3WorldRow{justify-content:center;gap:0;overflow:visible;scroll-snap-type:none;}
-    html[data-ga-ny-exclusive="1"] #v3WorldRow > .v3-world-slide-02{width:100%;min-width:0;max-width:760px;align-items:center;scroll-snap-align:none;}
-    #gaNewYearServices{box-sizing:border-box;max-width:600px;margin:14px auto 0;text-align:center;font-size:13px;color:#d4d7dd;}
-    #gaNewYearServices summary{cursor:pointer;display:list-item;width:fit-content;margin:auto;padding:8px 14px;border:1px solid #ae925b66;border-radius:9px;color:#f4e0ad;background:#101929;}
-    #gaNewYearServices nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;}
-    #gaNewYearServices nav a,#gaNewYearServices nav button{font:inherit;text-decoration:none;color:#f4e0ad;border:1px solid #ae925b55;border-radius:7px;background:#101929;padding:8px 12px;cursor:pointer;}
-    #gaNewYearServices :focus-visible{outline:2px solid #f4e0ad;outline-offset:3px;}
-    html[data-ga-season="ano-nuevo-2027"] #wlOnePieceWorld{display:none!important;}
-    #gaNewYearLab{box-sizing:border-box;width:min(420px,86vw);margin:0 auto;padding:24px 16px;text-align:center;border:1px solid #ae925b66;border-radius:20px;background:#101929;color:#f4e0ad;}
-    #gaNewYearLab h2{font-size:clamp(20px,5vw,34px);margin:8px 0;}
-    #gaNewYearLab p{font-size:13px;line-height:1.55;margin:8px 0;color:#d4d7dd;}
-    #gaNewYearLab .ga-ny-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:18px 0;font-variant-numeric:tabular-nums;}
-    #gaNewYearLab .ga-ny-count span{display:flex;flex-direction:column;gap:5px;background:#1c2536;padding:8px 3px;border-radius:8px;font-size:clamp(14px,4vw,24px);}
-    #gaNewYearLab .ga-ny-count small{font-size:9px;color:#c0b8a5;}
-    #gaNewYearLab .ga-ny-pins{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
-    #gaNewYearLab .ga-ny-pins span{padding:8px 10px;border:1px solid #ae925b55;border-radius:8px;font-size:11px;}
-    #gaSeasonLab{text-align:center;font-size:12px;margin:12px auto;color:#d4d7dd;}
-    #gaSeasonLab select{color:#f4e0ad;background:#182031;border:1px solid #ae925b88;border-radius:6px;padding:7px;max-width:100%;margin-left:6px;}
-    /* Navidad: marco proporcional independiente para arte y futuros pines.
-       Solo se activa al cargar correctamente el planeta navideño. */
+    /* Navidad: marco proporcional independiente para arte y pines. */
     .v3-world-slide-02 .ga-santa-world{
       width:min(480px, 33vw);
       max-width:100%;
@@ -234,6 +212,7 @@
     @media (max-width:560px){
       .ga-santa-art{width:min(336px, 100%);}
     }
+    .ga-onepiece-last{display:block;max-width:100%;padding:9px 12px;margin:7px auto;border:1px solid #e6c78a;border-radius:8px;color:#fff3d5;background:#392825;font:700 12px system-ui;text-align:center;text-decoration:none;} .ga-onepiece-last[hidden]{display:none!important;}
     .world-02-open-title{
       display:block;
       margin-top:2px;
@@ -326,22 +305,28 @@
   }(window,document,'betterstack','7K7evcpjhiCjpoR65gxKSPhW');
   betterstack('init', { environment: 'production' });
 </script>
-  <link rel="stylesheet" href="css/plus-pin.css"/>
-  <link rel="stylesheet" href="css/seasons/ano-nuevo-2027-home.css?v=9"/>
-<link rel="stylesheet" href="css/seasons/neon-home.css?v=35fa8ab"/>
-<script>
-    // Seleccionar el arte antes de descargar imágenes de otra temporada.
-    function gaRenderSeasonArt(slot) {
-      const neon = slot.previousElementSibling;
-      const classic = neon.previousElementSibling;
-      const selected = window.GeoArmySeason?.id === 'enero-2027' ? neon : classic;
-      slot.before(selected.content.cloneNode(true));
-      classic.remove();
-      neon.remove();
-    }
-  </script>
-  <link rel="stylesheet" href="css/seasons/neon-community.css?v=1"/>
-  <link rel="stylesheet" href="css/neon-city-pin.css?v=1"/>
+  <link rel="stylesheet" href="css/plus-pin.css?v=20261204-relic-hover2"/>
+  <script defer src="js/navidad-perfiles-2026.js?v=20261222"></script>
+  <style>
+    /* Awards: emblema dorado WebP transparente, animación CSS ligera. */
+    .v3-planet-nav a.ga-awards-pin{z-index:5;--mx:112%;--my:18.1%}
+    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup{position:relative;width:64px;height:84px;background:none!important;border:0!important;border-radius:0;box-shadow:none;overflow:visible;transform:scale(1);transition:transform .3s ease}
+    .v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__cup,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__cup{box-shadow:none}
+    .v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__cup{transform:scale(1.18)}
+    @media(hover:hover) and (pointer:fine){.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__cup{transform:scale(1.18)}}
+    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__art{display:block;width:100%;height:100%;object-fit:contain;mask-image:none;-webkit-mask-image:none;pointer-events:none}
+    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;mask-image:url(assets/awards/awards-pin-gold.webp);-webkit-mask-image:url(assets/awards/awards-pin-gold.webp);mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
+    .ga-awards-pin__shine::before{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,244,206,.38),transparent);transform:translateX(-120%) skewX(-18deg);opacity:0;animation:gaAwardsGoldShine 6s ease-in-out infinite}
+    @keyframes gaAwardsGoldShine{0%,65%{transform:translateX(-120%) skewX(-18deg);opacity:0}72%{opacity:.85}89%,100%{transform:translateX(440%) skewX(-18deg);opacity:0}}
+    .v3-planet-nav a.ga-awards-pin .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__label{position:absolute;top:calc(100% + 3px);left:50%;margin:0;order:0;opacity:1;transform:translateX(-50%);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;color:#ffe5a6;background:#24190eeb;border:1px solid #e6ba6599;font-weight:800}
+    .v3-planet-nav a.ga-awards-pin:focus-visible{outline:2px solid #ffe5a6;outline-offset:4px;border-radius:12px}
+    @media(max-width:1300px){.v3-planet-nav a.ga-awards-pin{--mx:108%}}
+    @media(max-width:560px){.v3-planet-nav a.ga-awards-pin{--mx:104%;--my:20%}.v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup{width:44px;height:58px}.v3-planet-nav a.ga-awards-pin .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__label,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__label{font-size:0;padding:2px 5px;top:calc(100% + 3px)}.v3-planet-nav a.ga-awards-pin .ga-awards-pin__label:after{content:"AWARDS";font-size:8px;letter-spacing:.04em}}
+    @media(prefers-reduced-motion:reduce){.v3-planet-nav a.ga-awards-pin .ga-awards-pin__cup{transition:none}.v3-planet-nav a.ga-awards-pin:hover .ga-awards-pin__cup,.v3-planet-nav a.ga-awards-pin:focus-visible .ga-awards-pin__cup{transform:none}.ga-awards-pin__shine::before{animation:none}}
+    #gaAwardsPin[hidden]{display:none!important;}
+  </style>
+  <script src="js/neon-calendar-2027.js?v=2" data-neon-page="index"></script>
+<link rel="stylesheet" href="css/neon-city-pin.css?v=2"/>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -349,22 +334,11 @@
   <!-- Tema V3: ver css/v3-theme.css (antes este bloque estaba embebido aquí) -->
 
   <div class="v3-page">
-    <!-- Navidad V1: guirnalda superior + nieve (decorativo; ver css/christmas-home.css) -->
-    <div class="ga-xmas-fx" aria-hidden="true">
-      <span class="ga-xmas-corner ga-xmas-corner--tl"></span>
-      <span class="ga-xmas-corner ga-xmas-corner--tr"></span>
-      <span class="ga-xmas-corner ga-xmas-corner--bl"></span>
-      <span class="ga-xmas-corner ga-xmas-corner--br"></span>
-      <div class="ga-xmas-snow"><i class="ga-sn-far"></i><i class="ga-sn-near"></i></div>
-      <div class="ga-xmas-garland"><i class="ga-gl-a"></i><i class="ga-gl-b"></i></div>
-    </div>
     <div class="v3-stars"></div>
-    <template><img src="nebula-tl.webp" alt="" class="v3-nebula v3-nebula-tl"/>
+    <img src="nebula-tl.webp" alt="" class="v3-nebula v3-nebula-tl"/>
     <img src="nebula-tr.webp" alt="" class="v3-nebula v3-nebula-tr"/>
     <img src="nebula-bl.webp" alt="" class="v3-nebula v3-nebula-bl"/>
-    <img src="nebula-br.webp" alt="" class="v3-nebula v3-nebula-br"/></template>
-        <template></template>
-        <script>gaRenderSeasonArt(document.currentScript)</script>
+    <img src="nebula-br.webp" alt="" class="v3-nebula v3-nebula-br"/>
 
     <!-- NAV -->
     <nav class="v3-nav">
@@ -388,7 +362,6 @@
       <a href="tienda.html">Tienda</a>
       <a href="ganadores.html">Ganadores</a>
       <a href="puntos.html">Puntos</a>
-      <a href="/geoarmy-v2/streamer-vs-viewer/">Streamer vs Viewer</a>
     </div>
 
     <!-- Tabs de navegación para móvil -->
@@ -397,9 +370,6 @@
     <!-- HERO / GEO ARMY (inicio) -->
     <section class="hero v3-hero-stage panel" id="inicio" style="border-bottom:none;padding:26px 1.5rem 10px;">
       <h1 class="v3-h1-sr">Geo Army</h1>
-
-      <!-- Navidad V1: resplandor y escarcha de "Elige tu mundo" (decorativo, detrás del contenido) -->
-      <div class="ga-xmas-glow" aria-hidden="true"><div class="ga-gw-aura"></div><div class="ga-gw-sparkle ga-gw-sp-a"></div><div class="ga-gw-sparkle ga-gw-sp-b"></div></div>
 
       <!-- Racha diaria: solo lectura (js/index-racha.js). Oculta hasta tener una lectura válida de la cuenta con sesión.
            El botón es un enlace a Mi Geo Army: el registro NUNCA se hace desde el home. No es un pin del planeta. -->
@@ -438,12 +408,10 @@
         <div class="v3-world-slide v3-world-slide-main">
         <div class="v3-globe-col">
         <div class="v3-globe-wrap" data-reveal>
-        <template><picture>
+        <picture>
           <source srcset="geo-army-globe.webp" type="image/webp">
           <img src="geo-army-globe.jpg" alt="Geo Army" width="900" height="1200" loading="eager"/>
-        </picture></template>
-        <template><picture><img src="assets/neon/tierra.webp" alt="GEO ARMY" width="840" height="840" fetchpriority="high"/></picture></template>
-        <script>gaRenderSeasonArt(document.currentScript)</script>
+        </picture>
 
         <!-- Nav en forma de marcadores sobre el planeta -->
         <!-- Posiciones ajustadas por COMPOSICIÓN, no por simetría matemática:
@@ -452,10 +420,16 @@
              para caer sobre zonas oscuras del planeta, con buen espacio
              entre pins y respecto al logo. Ya no son un octágono perfecto. -->
         <div class="v3-planet-nav" id="v3PlanetNav">
+          <a id="gaMetasMainPin" href="metas.html" class="ga-metas-main-pin" hidden style="--mx:48.7%; --my:81.5%;" aria-label="Metas · Próximamente">
+            <span class="v3-marker-label">Metas</span>
+            <span class="v3-marker-icon ga-metas-orb" aria-hidden="true">◎<span class="ga-metas-lock" data-ga-metas-lock>🔒</span></span>
+            <span class="v3-marker-stem"></span><span class="v3-marker-ring"></span>
+          </a>
+
           <!-- Awards: acceso orbital independiente del planeta de temporada, espejo de Plus. -->
           <a href="awards-2026.html" class="ga-awards-pin" id="gaAwardsPin" hidden aria-label="GEO ARMY Awards 2026">
             <span class="v3-marker-label ga-awards-pin__label">Awards 2026</span>
-            <span class="v3-marker-icon ga-awards-pin__cup" aria-hidden="true"><svg viewBox="0 0 64 80" fill="none"><defs><linearGradient id="gaAwardsGold" x1="8" y1="3" x2="54" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8d2"/><stop offset=".27" stop-color="#efc370"/><stop offset=".58" stop-color="#ac7026"/><stop offset=".82" stop-color="#ffdf8e"/><stop offset="1" stop-color="#fbe1a0"/></linearGradient><radialGradient id="gaAwardsDark"><stop stop-color="#30200d"/><stop offset="1" stop-color="#090807"/></radialGradient></defs><path d="M32 76C25 62 5 48 5 30a27 27 0 0 1 54 0C59 48 39 62 32 76Z" fill="url(#gaAwardsDark)" stroke="url(#gaAwardsGold)" stroke-width="2.5"/><circle cx="32" cy="30" r="21" stroke="#ecc578" stroke-opacity=".58"/><path d="M17 21q-2 17 15 27 17-10 15-27" stroke="#c99647" stroke-width=".8"/><path d="M19 25q-6-2-6-8 6 2 6 8m1 1q4-4 2-8-4 4-2 8" fill="url(#gaAwardsGold)"/><path d="M45 25q6-2 6-8-6 2-6 8m-1 1q-4-4-2-8 4 4 2 8" fill="url(#gaAwardsGold)"/><path d="M19.28 29.5q-6-2-6-8 6 2 6 8m1 1q4-4 2-8-4 4-2 8" fill="url(#gaAwardsGold)"/><path d="M44.72 29.5q6-2 6-8-6 2-6 8m-1 1q-4-4-2-8 4 4 2 8" fill="url(#gaAwardsGold)"/><path d="M20.12 34q-6-2-6-8 6 2 6 8m1 1q4-4 2-8-4 4-2 8" fill="url(#gaAwardsGold)"/><path d="M43.879999999999995 34q6-2 6-8-6 2-6 8m-1 1q-4-4-2-8 4 4 2 8" fill="url(#gaAwardsGold)"/><path d="M21.52 38.5q-6-2-6-8 6 2 6 8m1 1q4-4 2-8-4 4-2 8" fill="url(#gaAwardsGold)"/><path d="M42.480000000000004 38.5q6-2 6-8-6 2-6 8m-1 1q-4-4-2-8 4 4 2 8" fill="url(#gaAwardsGold)"/><path d="M23.48 43q-6-2-6-8 6 2 6 8m1 1q4-4 2-8-4 4-2 8" fill="url(#gaAwardsGold)"/><path d="M40.519999999999996 43q6-2 6-8-6 2-6 8m-1 1q-4-4-2-8 4 4 2 8" fill="url(#gaAwardsGold)"/><path d="M26 47.5q-6-2-6-8 6 2 6 8m1 1q4-4 2-8-4 4-2 8" fill="url(#gaAwardsGold)"/><path d="M38 47.5q6-2 6-8-6 2-6 8m-1 1q-4-4-2-8 4 4 2 8" fill="url(#gaAwardsGold)"/><path d="M25 17h14v9c0 6-3 10-7 10s-7-4-7-10z" fill="url(#gaAwardsGold)" stroke="#ffe6a8" stroke-width=".7"/><path d="M25 20h-5v5q0 6 7 6m12-11h5v5q0 6-7 6M32 36v6m-6 1h12" stroke="#efc575" stroke-width="1.5" stroke-linecap="round"/><path d="m32 20 1.2 3 3 .2-2.3 2 .8 3-2.7-1.8-2.7 1.8.8-3-2.3-2 3-.2Z" fill="#80511f"/><path d="m32 52 5 7-5 10-5-10z" fill="url(#gaAwardsGold)" opacity=".8"/></svg></span>
+            <span class="v3-marker-icon ga-awards-pin__cup" aria-hidden="true"><img class="ga-awards-pin__art" src="assets/awards/awards-pin-gold.webp" width="127" height="168" alt="" decoding="async"/><span class="ga-awards-pin__shine"></span></span>
           </a>
           <a href="ganadores.html" style="--mx:33.9%; --my:26.7%;">
             <span class="v3-marker-label">Ganadores</span>
@@ -469,16 +443,19 @@
             <span class="v3-marker-stem"></span>
             <span class="v3-marker-ring"></span>
           </a>
+          <a href="https://geoarmy.duckdns.org/neon-vault/owner/" style="--mx:70.6%; --my:66.6%;" aria-label="NEON VAULT">
+<span class="v3-marker-label">NEON VAULT</span><span class="v3-marker-icon"><svg width="32" height="32" viewBox="0 0 48 48" fill="#151535" stroke="#6bfaff" stroke-width="3" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="8"/><circle cx="24" cy="24" r="14" stroke="#fa59ef"/><path d="M24 11v26M11 24h26"/><circle cx="24" cy="24" r="6"/></svg></span><span class="v3-marker-stem"></span><span class="v3-marker-ring"></span></a>
           <!-- Streamer vs Viewer (La Arena): ocupa el lugar del antiguo pin de
                Alcancía (proyecto cancelado), misma posición --mx/--my y mismo
                tamaño que el resto de pines. El VS es la imagen aportada por el
                organizador (assets/streamer-vs-viewer/vs-pin.webp), estilizada en el bloque <style> de arriba
-               (.svv-pin). Navega a /streamer-vs-viewer/. alcancia.html y su
+               (.svv-pin). Evento finalizado: el pin no navega. alcancia.html y su
                backend no se tocan, solo deja de estar enlazada desde aquí. -->
-          <a href="/geoarmy-v2/streamer-vs-viewer/" class="svv-pin" style="--mx:34.5%; --my:67.0%;" aria-label="Streamer vs Viewer">
-            <span class="v3-marker-label">Streamer vs Viewer</span>
+          <a class="svv-pin" style="--mx:34.5%; --my:67.0%;" role="link" aria-disabled="true" aria-label="Streamer vs Viewer: evento finalizado, no disponible">
+            <span class="v3-marker-label">Streamer vs Viewer<span class="svv-pin-closed-label">No disponible</span></span>
             <span class="v3-marker-icon svv-pin-icon">
               <img class="svv-pin-vs" src="assets/streamer-vs-viewer/vs-pin.webp" alt="" width="340" height="300" decoding="async"/>
+              <span class="svv-pin-lock" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span>
             </span>
             <span class="v3-marker-stem"></span>
             <span class="v3-marker-ring"></span>
@@ -512,12 +489,19 @@
           <!-- Geo Army Plus: acceso FUERA del planeta, en el espacio libre arriba-izquierda (entre One Piece y el globo). Sus --mx/--my se miden sobre
                el mismo recuadro del globo que los demás pins, así que escala con él en escritorio y móvil. Va con `hidden` y solo se muestra con GEOARMY_PLUS_PAGE_ENABLED = true
                (js/geoarmy-plus-pin.js). El estado (abierto / bloqueado) lo decide el servidor; este HTML no autoriza nada. -->
+          <a href="mod-control.html" id="gaModControlPin" hidden style="--mx:63.0%; --my:76.5%;display:none" aria-label="Control Room">
+            <span class="v3-marker-label">Control Room</span>
+            <span class="v3-marker-icon" aria-hidden="true">🛡️</span>
+            <span class="v3-marker-stem"></span>
+            <span class="v3-marker-ring"></span>
+          </a>
           <a href="plus.html" class="ga-plus-pin" id="gaPlusPin" hidden style="--mx:7.6%; --my:18.1%;" aria-label="Geo Army Plus">
-            <span class="v3-marker-label ga-plus-pin__label">Geo Army Plus</span>
             <span class="v3-marker-icon ga-plus-pin__gem" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 28 12 16 29.5 4 12Z" fill="url(#gaPlusG)" stroke="#7dffc6" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 12h24M11 12 16 2.5 21 12M11 12l5 17.5L21 12" stroke="#c9ffe6" stroke-opacity=".7" stroke-width="1" stroke-linejoin="round"/><defs><linearGradient id="gaPlusG" x1="6" y1="3" x2="26" y2="29"><stop stop-color="#5cffb8"/><stop offset="1" stop-color="#0a8f5c"/></linearGradient></defs></svg>
+              <img class="ga-plus-pin__art" src="assets/plus/plus-pin-relic.webp" width="176" height="124" alt="" decoding="async"/>
+              <span class="ga-plus-pin__shine"></span>
               <span class="ga-plus-pin__lock"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" stroke="currentColor" stroke-width="1.5"/></svg></span>
             </span>
+            <span class="ga-plus-pin__title">Geo Army <b>Plus</b></span>
           </a>
         </div>
         </div>
@@ -530,60 +514,42 @@
         </div>
         </div>
 
-        <!-- Mundo 02: se abre visualmente el 3 de noviembre de 2026 a las 7 PM ET
-             (después del cambio a horario estándar, UTC-05:00). El servidor
-             mantiene independiente el control de compras, misiones y premios. -->
+        <!-- Mundo 02: Navidad activa. El HTML inicial ya contiene el taller;
+             el servidor conserva el control independiente de premios y actividades. -->
         <div class="v3-world-slide v3-world-slide-02">
-          <template id="gaLegacyWorld02">
-          <div class="v3-world-locked world-02-coming-soon" data-reveal
-               data-unlock-iso="2026-11-03T19:00:00-05:00"
-               id="wlOnePieceWorld" aria-label="Mundo 02 — Próximamente">
-            <img src="world-02-proximamente.png"
-                 alt="Mundo 02 — Próximamente · Transmisión bloqueada"
-                 class="v3-world-planet-img world-02-teaser"
-                 loading="lazy"/>
-            <a id="wlOnePieceOpen" class="world-02-open" href="onepiece.html"
-               aria-label="Entrar al Mundo 02 de One Piece" tabindex="-1" hidden>
-              <img src="assets/onepiece/planeta-diez-islas-720.webp"
-                   alt="Mapa del mundo One Piece con las diez islas" loading="lazy"/>
-              <span class="world-02-open-title">MUNDO 02 · ONE PIECE</span>
-              <span class="world-02-open-sub">Explorar el mundo pirata →</span>
-            </a>
+          <div class="world-02-coming-soon ga-santa-world is-unlocked" data-reveal
+               id="wlOnePieceWorld" aria-label="Mundo 02 — El Taller de Santa">
+            <span class="ga-santa-art" id="gaSantaArt">
+              <img src="assets/navidad/planeta-santa-fase-01.webp"
+                   alt="El Taller de Santa: fábrica navideña de juguetes" width="720" height="600" loading="eager" fetchpriority="high"/>
+              <a class="ga-santa-tree-pin" href="navidad-arbol.html" aria-label="Árbol de Navidad"><img class="ga-santa-pin-art" src="assets/navidad/pin-arbol-navidad.webp" alt="" /><span class="ga-santa-pin-label">ÁRBOL DE NAVIDAD</span></a>
+              <a class="ga-santa-tree-pin ga-santa-workshop-pin" href="navidad-taller.html" aria-label="Entrar al Taller de Santa"><span class="ga-santa-pin-icon" aria-hidden="true">🛠️</span><span class="ga-santa-pin-label">TALLER DE SANTA</span></a>
+              <a class="ga-santa-tree-pin ga-santa-post-pin" href="navidad-cartas.html" aria-label="Oficina de Correos de Santa"><span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><rect x="4" y="9" width="28" height="19" rx="3" fill="#e8d2a7" stroke="#b98a50"/><path d="M5 10l13 11 13-11M5 27l9-9m17 9-9-9" stroke="#a67440" stroke-width="1.5"/><circle cx="18" cy="21" r="4" fill="#a3342d" stroke="#dc8b6d"/></svg></span><span class="ga-santa-pin-label">OFICINA DE CORREOS</span></a>
+              <a class="ga-santa-tree-pin ga-santa-list-pin" href="navidad-lista.html" aria-label="La Lista de Santa"><span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><rect x="8" y="4" width="21" height="28" rx="3" fill="#ecd6aa" stroke="#bb9156"/><path d="M13 10h10M13 15h10M13 20h7" stroke="#9b7047" stroke-width="1.5"/><circle cx="25" cy="26" r="6" fill="#a3342d" stroke="#e9b58e"/><path d="m22 26 2 2 4-5" stroke="#f7dfb7" stroke-width="1.5"/></svg></span><span class="ga-santa-pin-label">LISTA DE SANTA</span></a>
+              <a class="ga-santa-tree-pin ga-santa-travel-pin" href="navidad-viaje.html" aria-label="Viaje de Santa"><span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><path d="M4 26h19c6 0 9-4 9-8M8 22l-3-9h7l3 5h10l2-7h5l-2 11H8Z" fill="#a83b32" stroke="#e9c184" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 13 1-6h9l2 8" fill="#f0d8aa" stroke="#cc9f59"/><path d="M17 7v8M13 10h10M9 23v3m14-3v3" stroke="#d5ac68" stroke-width="1.5"/></svg></span><span class="ga-santa-pin-label">VIAJE DE SANTA</span></a>
+              <a class="ga-santa-tree-pin ga-santa-regalo-pin" href="navidad-regalo.html" aria-label="Mi regalo de Navidad"><span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><rect x="6" y="15" width="24" height="17" rx="2" fill="#a43b36" stroke="#e9bd75" stroke-width="1.5"/><rect x="4" y="11" width="28" height="6" rx="1.5" fill="#c44b3b" stroke="#f2cd8b"/><path d="M18 11v21M18 11C7 11 7 2 12 4c3 1 6 7 6 7Zm0 0c11 0 11-9 6-7-3 1-6 7-6 7Z" stroke="#e9bd75" stroke-width="2"/></svg></span><span class="ga-santa-pin-label">MI REGALO</span></a>
+            </span>
+            <div id="wlOnePieceOpen" class="world-02-open" style="cursor:default">
+              <span class="world-02-open-title">MUNDO 02 · EL TALLER DE SANTA</span>
+              <span class="world-02-open-sub">Explora las seis actividades de Navidad</span>
+            </div>
           </div>
-          </template>
-          <script>
-            if (['original','navidad-2026'].includes(window.GeoArmySeason?.id)) {
-              const legacy = document.getElementById('gaLegacyWorld02');
-              legacy.before(legacy.content.cloneNode(true));
-            }
-          </script>
-          <section id="gaWorld02Closed" class="ga-unknown-world" aria-label="Mundo 02 — Mundo desconocido, próximamente" hidden>
-            <div class="ga-unknown-art">
-              <img src="assets/neon/roca.webp" alt="Planeta rocoso con anillo magenta" width="900" height="900" loading="lazy" decoding="async"/>
-            </div>
-            <div class="ga-unknown-copy">
-              <p class="ga-unknown-eyebrow">MUNDO 02</p>
-              <h3>MUNDO DESCONOCIDO</h3>
-              <span class="ga-unknown-status">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                PRÓXIMAMENTE
-              </span>
-            </div>
-          </section>
-          <section id="gaNewYearLab" aria-label="Mundo 02 — Año Nuevo 2027, laboratorio" hidden>
-            <p class="ga-ny-kicker">GEO ARMY PRESENTA</p>
+          <section id="gaNewYearLab" aria-label="Mundo 02 — Año Nuevo 2027" hidden>
+            
             <h2 class="ga-ny-title">El comienzo de una nueva era</h2>
             <div class="ga-ny-art" id="gaNyArt">
-              <div class="ga-ny-fallback" aria-hidden="true"><strong>2027</strong><small>ARTE EN PREPARACIÓN</small></div>
-              <img class="ga-ny-planet" id="gaNyPlanet" alt="Planeta de Año Nuevo con el palacio de los Awards, el reloj de medianoche y la cápsula de metas" width="1100" height="1100" decoding="async">
-              <button type="button" class="ga-ny-pin ga-ny-pin-awards" data-ny-pin="awards" aria-label="GEO ARMY Awards 2026">
+              <div class="ga-ny-fallback" aria-hidden="true"><strong>2027</strong></div>
+              <img class="ga-ny-planet" id="gaNyPlanet" alt="Planeta de Año Nuevo con el palacio de los Awards, el reloj de medianoche" width="1100" height="1100" decoding="async">
+              <a href="awards-2026.html" class="ga-ny-pin ga-ny-pin-awards" aria-label="GEO ARMY Awards 2026">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5c0 4-2 6-5 6s-5-2-5-6V3Zm0 2H3v2c0 3 2 4 5 4m9-6h4v2c0 3-2 4-5 4M12 14v5m-5 2h10m-8-2h6"/></svg>
                 <span class="ga-ny-pin-label">AWARDS 2026</span>
-              </button>
-              <button type="button" class="ga-ny-pin ga-ny-pin-goals" data-ny-pin="goals" aria-label="Cápsula 2027">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m-4 0h4v4"/></svg>
-                <span class="ga-ny-pin-label">CÁPSULA 2027</span>
-              </button>
+              </a>
+              <a id="gaMetasSeasonPin" href="metas.html" class="ga-ny-pin ga-ny-pin-goals" aria-label="Metas · Próximamente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/><path d="m12 12 8-8m-4 0h4v4"/></svg>
+                <span class="ga-ny-pin-label">METAS</span><span class="ga-metas-lock" data-ga-metas-lock aria-hidden="true">🔒</span>
+              </a>
+
+              
             </div>
             <p id="gaNyClockLabel">Cuenta regresiva · medianoche de Nueva York</p>
             <div class="ga-ny-count" role="timer" aria-label="Tiempo restante hasta 2027">
@@ -592,7 +558,7 @@
               <span><b data-ny-unit="m">--</b><small>MIN</small></span>
               <span><b data-ny-unit="s">--</b><small>SEG</small></span>
             </div>
-            <button type="button" class="ga-ny-demo" id="gaNyDemo">Probar celebración de Año Nuevo</button>
+            
             <section id="gaNyWorld" aria-label="Año Nuevo alrededor del mundo" hidden>
               <h3>GEO ARMY ALREDEDOR DEL MUNDO</h3>
               <strong id="gaNyWorldCount">—</strong>
@@ -601,24 +567,27 @@
               <p id="gaNyWorldNote">Consultando la hora oficial.</p>
             </section>
             
-            <p class="ga-ny-note">Vista de pruebas · Las votaciones y metas todavía no están activas.</p>
-            <dialog id="gaNyDetails" aria-labelledby="gaNyDetailsTitle">
-              <h2 id="gaNyDetailsTitle"></h2><p id="gaNyDetailsText"></p>
-              <form method="dialog"><button>Cerrar</button></form>
-            </dialog>
+            <a class="ga-ny-archive" href="navidad-regalo.html">Consultar mi regalo de Navidad</a>
+            
             <canvas id="gaNyFireworks" aria-hidden="true" hidden></canvas>
           </section>
+          <div id="gaWorld02Closed" class="v3-world-locked world-02-coming-soon" aria-label="Mundo 02 — Próximamente" hidden><img src="world-02-proximamente.png" alt="Mundo 02 — Próximamente" class="v3-world-planet-img world-02-teaser" loading="lazy"/><a class="ga-ny-archive" href="navidad-regalo.html">Consultar mi regalo de Navidad</a></div>
         </div>
 
-
-        <!-- Mundo 03: bloqueado, próximo evento (decorativo por ahora) -->
+        <!-- Mundo 03 — Fortnite Infinite: portal de presentación, acceso pendiente de apertura. -->
         <div class="v3-world-slide v3-world-slide-03">
-        <div class="v3-world-locked" data-reveal>
-          <template><img src="world-03.jpg" alt="Mundo 03 — Próximamente" class="v3-world-planet-img" loading="lazy"/></template>
-        <template><div class="ga-city"><img src="assets/neon/ciudad.webp" width="840" height="840" alt="Rascacielos de neón"/>
-          <p>🔒 PRÓXIMAMENTE</p><h3>NEON CITY</h3></div></template>
-        <script>gaRenderSeasonArt(document.currentScript)</script>
-        </div>
+          <a id="gafOwnerPortal" class="m3f-entry m3f-entry--locked" data-reveal aria-disabled="true">
+            <span class="m3f-portal">
+              <img class="m3f-portal-glow" src="assets/mundo-03/portal-infinito-640.webp" alt="" aria-hidden="true" width="640" height="351" decoding="async"/>
+              <img class="m3f-portal-img" src="assets/mundo-03/portal-infinito-1200.webp"
+                   srcset="assets/mundo-03/portal-infinito-640.webp 640w, assets/mundo-03/portal-infinito-1200.webp 1200w"
+                   sizes="(max-width:1300px) 86vw, 480px"
+                   alt="Portal dimensional con forma de infinito — Mundo 03 Fortnite" width="1200" height="659" decoding="async"/>
+            </span>
+            <span class="m3f-eyebrow">MUNDO 03</span>
+            <span class="m3f-name">FORTNITE INFINITE</span>
+             <span class="m3f-status">PRÓXIMAMENTE</span>
+          </a>
         </div>
       </div>
 
@@ -629,19 +598,16 @@
           <a href="awards-2026.html">Awards 2026</a>
           <a href="ganadores.html">Ganadores</a>
           <a href="ranking.html">Ranking</a>
-          <a href="puntos.html">Ruleta de Subs</a>
-          <a href="/geoarmy-v2/streamer-vs-viewer/">Streamer vs Viewer</a>
+          <a href="https://geoarmy.duckdns.org/neon-vault/owner/">NEON VAULT</a>
+          
           <a href="tienda.html">Tienda</a>
           <a href="misiones.html">Misiones</a>
           <a href="comunidad.html">Comunidad</a>
           <a href="mi-geoarmy.html">Mi Geo Army</a>
-          <button type="button" id="gaNyPlusLink" hidden>Geo Army Plus</button>
+          <button type="button" id="gaNyPlusLink" hidden>Geo Army Plus</button><button type="button" id="gaNyModLink" hidden>Control Room</button><button type="button" id="gaNyFortniteLink" hidden>Fortnite Infinite</button>
         </nav>
       </details>
       <aside id="gaNyPersonal" role="status" hidden><p id="gaNyPersonalText"></p></aside>
-      <div id="gaSeasonLab" hidden><label for="gaSeasonSelect">Temporada de pruebas</label>
-        <select id="gaSeasonSelect"><option value="reset">Laboratorio (predeterminado)</option><option value="auto">Calendario oficial</option><option value="original">Original</option><option value="navidad-2026">Navidad 2026</option><option value="ano-nuevo-2027">Año Nuevo 2027 (vista previa)</option><option value="enero-2027">NEON EMPIRE · Enero y febrero</option></select>
-      </div>
     </section>
 
   </div>
@@ -844,222 +810,26 @@
     <small class="ga-guide-disclaimer">Respuestas generadas por IA. No compartas contraseñas ni datos privados.</small>
   </section>
 
-  <script>
-  /* Mundo 02: cambio visual automático y seguro; sin escrituras ni premios.
-     Date.parse con UTC-05:00 evita el error por cambio de horario de EE. UU. */
-  (function () {
-    'use strict';
-    var world = document.getElementById('wlOnePieceWorld');
-    var link = document.getElementById('wlOnePieceOpen');
-    if (!world || !link) return;
-    var unlockAt = Date.parse(world.getAttribute('data-unlock-iso'));
-    if (!Number.isFinite(unlockAt)) return;
-    var timer = null;
-    function update() {
-      var opened = Date.now() >= unlockAt;
-      world.classList.toggle('is-unlocked', opened);
-      world.classList.toggle('v3-world-locked', !opened);
-      world.setAttribute('aria-label', opened ? 'Mundo 02 — One Piece disponible' : 'Mundo 02 — Próximamente');
-      link.hidden = !opened;
-      link.tabIndex = opened ? 0 : -1;
-      if (opened && timer !== null) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-    update();
-    if (!world.classList.contains('is-unlocked')) timer = setInterval(update, 1000);
-    document.addEventListener('visibilitychange', update);
-  })();
-  </script>
 
-  <!-- Vista previa de Navidad 2026: exclusivamente geoarmy-v2.
-       Si el recurso aún no existe, se conserva One Piece sin cambios. -->
-  <script>
-    (function () {
-      if (!location.pathname.startsWith('/geoarmy-v2/')) return;
-      if (!window.GeoArmySeason || window.GeoArmySeason.id !== 'navidad-2026') return;
-      var world = document.getElementById('wlOnePieceWorld');
-      var link = document.getElementById('wlOnePieceOpen');
-      if (!world || !link) return;
-      var art = link.querySelector('img');
-      var title = link.querySelector('.world-02-open-title');
-      var subtitle = link.querySelector('.world-02-open-sub');
-      if (!art || !title || !subtitle) return;
-      var preview = new Image();
-      preview.onload = function () {
-        if (!preview.naturalWidth) return;
-        if (!art.parentElement.classList.contains('ga-santa-art')) {
-          var stage = document.createElement('span');
-          stage.className = 'ga-santa-art';
-          stage.id = 'gaSantaArt';
-          // El marco es hermano del enlace original: evita enlaces anidados.
-          link.parentNode.insertBefore(stage, link);
-          stage.appendChild(art);
-          var pin = document.createElement('a');
-          pin.className = 'ga-santa-tree-pin';
-          pin.href = 'navidad-arbol.html';
-          pin.setAttribute('aria-label', 'Árbol de Navidad — vista previa');
-          pin.innerHTML = '<span class="ga-santa-pin-icon" aria-hidden="true">🎄</span><span class="ga-santa-pin-label">ÁRBOL DE NAVIDAD</span>';
-          stage.appendChild(pin);
-          var workshopPin = document.createElement('a');
-          workshopPin.className = 'ga-santa-tree-pin ga-santa-workshop-pin';
-          workshopPin.href = 'navidad-taller.html';
-          workshopPin.setAttribute('aria-label', 'Entrar al Taller de Santa');
-          workshopPin.innerHTML = '<span class="ga-santa-pin-icon" aria-hidden="true">🛠️</span><span class="ga-santa-pin-label">TALLER DE SANTA</span>';
-          stage.appendChild(workshopPin);
-          var postPin = document.createElement('a');
-          postPin.className = 'ga-santa-tree-pin ga-santa-post-pin';
-          postPin.href = 'navidad-cartas.html';
-          postPin.setAttribute('aria-label', 'Oficina de Correos de Santa');
-          postPin.innerHTML = '<span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><rect x="4" y="9" width="28" height="19" rx="3" fill="#e8d2a7" stroke="#b98a50"/><path d="M5 10l13 11 13-11M5 27l9-9m17 9-9-9" stroke="#a67440" stroke-width="1.5"/><circle cx="18" cy="21" r="4" fill="#a3342d" stroke="#dc8b6d"/></svg></span><span class="ga-santa-pin-label">OFICINA DE CORREOS</span>';
-          stage.appendChild(postPin);
-          var listPin = document.createElement('a');
-          listPin.className = 'ga-santa-tree-pin ga-santa-list-pin';
-          listPin.href = 'navidad-lista.html';
-          listPin.setAttribute('aria-label', 'La Lista de Santa');
-          listPin.innerHTML = '<span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><rect x="8" y="4" width="21" height="28" rx="3" fill="#ecd6aa" stroke="#bb9156"/><path d="M13 10h10M13 15h10M13 20h7" stroke="#9b7047" stroke-width="1.5"/><circle cx="25" cy="26" r="6" fill="#a3342d" stroke="#e9b58e"/><path d="m22 26 2 2 4-5" stroke="#f7dfb7" stroke-width="1.5"/></svg></span><span class="ga-santa-pin-label">LISTA DE SANTA</span>';
-          stage.appendChild(listPin);
-          var travelPin = document.createElement('a');
-          travelPin.className = 'ga-santa-tree-pin ga-santa-travel-pin';
-          travelPin.href = 'navidad-viaje.html';
-          travelPin.setAttribute('aria-label', 'Viaje de Santa');
-          travelPin.innerHTML = '<span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><path d="M4 26h19c6 0 9-4 9-8M8 22l-3-9h7l3 5h10l2-7h5l-2 11H8Z" fill="#a83b32" stroke="#e9c184" stroke-width="1.7" stroke-linejoin="round"/><path d="m12 13 1-6h9l2 8" fill="#f0d8aa" stroke="#cc9f59"/><path d="M17 7v8M13 10h10M9 23v3m14-3v3" stroke="#d5ac68" stroke-width="1.5"/></svg></span><span class="ga-santa-pin-label">VIAJE DE SANTA</span>';
-          stage.appendChild(travelPin);
-          var regaloPin = document.createElement('a');
-          regaloPin.className = 'ga-santa-tree-pin ga-santa-regalo-pin';
-          regaloPin.href = 'navidad-regalo.html';
-          regaloPin.setAttribute('aria-label', 'Mi regalo de Navidad');
-          regaloPin.innerHTML = '<span class="ga-santa-pin-icon" aria-hidden="true"><svg viewBox="0 0 36 36" width="28" height="28" fill="none"><rect x="6" y="15" width="24" height="17" rx="2" fill="#a43b36" stroke="#e9bd75" stroke-width="1.5"/><rect x="4" y="11" width="28" height="6" rx="1.5" fill="#c44b3b" stroke="#f2cd8b"/><path d="M18 11v21M18 11C7 11 7 2 12 4c3 1 6 7 6 7Zm0 0c11 0 11-9 6-7-3 1-6 7-6 7Z" stroke="#e9bd75" stroke-width="2"/></svg></span><span class="ga-santa-pin-label">MI REGALO</span>';
-          stage.appendChild(regaloPin);
-          var iconArt = new Image();
-          iconArt.alt = '';
-          iconArt.className = 'ga-santa-pin-art';
-          iconArt.onload = function () {
-            var oldIcon = pin.querySelector('.ga-santa-pin-icon');
-            if (oldIcon && iconArt.naturalWidth) oldIcon.replaceWith(iconArt);
-          };
-          iconArt.src = new URL('assets/navidad/pin-arbol-navidad.webp', document.baseURI).href;
-        }
-        world.classList.add('ga-santa-world');
-        art.src = preview.src;
-        art.alt = 'El Taller de Santa: fábrica navideña de juguetes';
-        title.textContent = 'MUNDO 02 · EL TALLER DE SANTA';
-        subtitle.textContent = 'Vista previa · Próximamente';
-        world.classList.add('is-unlocked');
-        world.classList.remove('v3-world-locked');
-        world.setAttribute('aria-label', 'Mundo 02 — El Taller de Santa, vista previa');
-        link.hidden = false;
-        link.removeAttribute('href');
-        link.removeAttribute('tabindex');
-        link.setAttribute('aria-label', 'El Taller de Santa, vista previa');
-        link.style.cursor = 'default';
-        // El temporizador previo de One Piece vuelve a actualizar su etiqueta
-        // al recuperar visibilidad; restauramos únicamente la etiqueta visual.
-        document.addEventListener('visibilitychange', function () {
-          world.setAttribute('aria-label', 'Mundo 02 — El Taller de Santa, vista previa');
-          link.removeAttribute('tabindex');
-        });
-      };
-      // Fase 1: usar el nuevo taller cuando esté disponible; conservar el anterior como respaldo.
-      preview.onerror = function () {
-        preview.onerror = null;
-        preview.src = new URL('assets/navidad/planeta-santa-720.webp', document.baseURI).href;
-      };
-      preview.src = new URL('assets/navidad/planeta-santa-fase-01.webp', document.baseURI).href;
-    })();
-  </script>
-
+  <script src="js/premium.js"></script>
+  <script src="js/geoarmy-config.js"></script>
+  <script src="js/geoarmy-ranks.js"></script>
+  <script src="js/geoarmy-account.js"></script>
   <aside id="gaNyCelebration" role="status" aria-live="polite" hidden>
     <div id="gaNyCelebrationFlags" hidden></div>
     <strong id="gaNyCelebrationTitle"></strong>
     <small id="gaNyCelebrationSubtitle"></small>
     <button type="button" id="gaNyCelebrationClose" aria-label="Cerrar celebración">×</button>
   </aside>
-  <script src="js/ano-nuevo-2027-fx.js?v=3"></script>
-  <script>
-  (function(){
-    'use strict';
-    if (!/^\/geoarmy-v2(?:\/|$)/i.test(location.pathname) || !window.GeoArmySeason) return;
-    var season = window.GeoArmySeason.id;
-    var control = document.getElementById('gaSeasonLab');
-    var select = document.getElementById('gaSeasonSelect');
-    if(control && select){
-      select.value=window.GeoArmySeason.selection || season; control.hidden=false;
-      select.addEventListener('change',function(){
-        var url=new URL(location.href);url.searchParams.set('season',select.value);location.assign(url.href);
-      });
-    }
-    var awardsPin=document.getElementById('gaAwardsPin');
-    if(awardsPin){
-      // Solo laboratorio: el modo calendario respeta el 1 de diciembre.
-      awardsPin.hidden=season==='ano-nuevo-2027' || (window.GeoArmySeason.selection==='auto' && Date.now()<Date.parse('2026-12-01T00:00:00-05:00'));
-    }
-    if(season==='enero-2027'){
-      var january=document.getElementById('gaWorld02Closed');
-      if(january)january.hidden=false;
-      return;
-    }
-    if(season!=='ano-nuevo-2027') return;
-    var lab=document.getElementById('gaNewYearLab');
-    if(!lab)return;
-    lab.hidden=false;
-    var art=document.getElementById('gaNyArt'), planet=document.getElementById('gaNyPlanet');
-    if(art && planet){
-      planet.addEventListener('load',function(){art.classList.add('ga-ny-ready');});
-      planet.addEventListener('error',function(){art.classList.remove('ga-ny-ready');});
-      planet.src='assets/planeta-ano-nuevo-2027.webp';
-    }
-    var dialog=document.getElementById('gaNyDetails');
-    lab.querySelectorAll('[data-ny-pin]').forEach(function(pin){
-      pin.addEventListener('click',function(){
-        if(!dialog || typeof dialog.showModal!=='function')return;
-        var awards=pin.getAttribute('data-ny-pin')==='awards';
-        if(awards){location.assign('awards-2026.html');return;}
-        document.getElementById('gaNyDetailsTitle').textContent=awards?'GEO ARMY Awards 2026':'Cápsula 2027';
-        document.getElementById('gaNyDetailsText').textContent=awards?'El reconocimiento anual a nuestra comunidad. Votaciones y ceremonia en desarrollo.':'Tu espacio para registrar metas y seguir tu progreso durante todo 2027. En desarrollo; todavía no guarda datos.';
-        if(!dialog.open)dialog.showModal();
-      });
-    });
-    var header=document.querySelector('.v3-world-header');
-    if(header){
-      Array.prototype.forEach.call(header.childNodes,function(node){
-        if(node.nodeType===3 && node.nodeValue.indexOf('Elige tu mundo')!==-1)node.nodeValue=window.GeoArmySeason.exclusive?' Año Nuevo 2027 ':' Elige tu mundo ';
-      });
-    }
-    var services=document.getElementById('gaNewYearServices');
-    if(services)services.hidden=!window.GeoArmySeason.exclusive;
-    // Plus conserva el interruptor y el flujo de acceso de su pin real.
-    var plusPin=document.getElementById('gaPlusPin'), plusLink=document.getElementById('gaNyPlusLink');
-    if(plusPin && plusLink){
-      var syncPlus=function(){plusLink.hidden=plusPin.hidden;};
-      syncPlus();
-      if(window.MutationObserver)new MutationObserver(syncPlus).observe(plusPin,{attributes:true,attributeFilter:['hidden']});
-      plusLink.addEventListener('click',function(){if(!plusPin.hidden)plusPin.click();});
-    }
-    var target=Date.parse('2027-01-01T00:00:00-05:00');
-    var fields=['d','h','m','s'].map(function(k){return lab.querySelector('[data-ny-unit="'+k+'"]');});
-    var timer=null;
-    function update(){
-      var synced=window.GeoArmyNewYearWorld&&window.GeoArmyNewYearWorld.now();
-      var clock=typeof synced==='number'&&Number.isFinite(synced)?synced:Date.now();
-      var seconds=Math.max(0,Math.ceil((target-clock)/1000));
-      var values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
-      fields.forEach(function(el,i){if(el)el.textContent=String(values[i]).padStart(2,'0');});
-      document.getElementById('gaNyClockLabel').textContent=seconds===0?'¡Bienvenido a 2027!':'Cuenta regresiva · medianoche de Nueva York';
-    }
-    update();timer=setInterval(update,1000);
-    document.addEventListener('visibilitychange',function(){if(!document.hidden)update();});
-  })();
-  </script>
-  <script src="js/premium.js"></script>
-  <script src="js/geoarmy-config.js"></script>
-  <script src="js/geoarmy-ranks.js"></script>
-  <script src="js/geoarmy-account.js"></script>
-  <script defer src="js/neon-city-owner.js?v=2"></script>
-  <script src="js/ano-nuevo-2027-world.js?v=2"></script>
+  <script defer src="js/ano-nuevo-2027-home.js?v=20261222"></script>
+  <script defer src="js/ano-nuevo-2027-fx.js?v=20261222"></script>
+  <script defer src="js/ano-nuevo-2027-world.js?v=20261222"></script>
+  <script defer src="js/metas-pins.js?v=20261225-2"></script>
+
+  <script defer src="js/fortnite-owner-preview.js?v=20261206-public1"></script>
   <script src="js/index-racha.js?v=1"></script>
   <script src="js/geoarmy-plus-pin.js"></script>
+  <script defer src="js/geoarmy-mod-pin.js?v=2"></script>
 <script>
   // ===== V3: conecta los marcadores del planeta con el sistema de paneles =====
   // (el nav real .nav-links está oculto y sigue funcionando para móvil/JS;
@@ -1135,5 +905,20 @@
   </script>
 
   <script src="js/geoarmy-guide.js?v=3"></script>
+  <script>
+  /* Awards 2026: same start as the existing Christmas theme. The server
+     independently enforces the voting and nomination windows. */
+  (function(){
+    'use strict';
+    var pin=document.getElementById('gaAwardsPin');
+    if(!pin)return;
+    var start=Date.parse('2026-12-01T00:00:00-05:00');
+    var end=Date.parse('2026-12-26T00:00:00-05:00');
+    function update(){pin.hidden=Date.now()<start || Date.now()>=end;}
+    update();setInterval(update,1000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)update();});
+  })();
+  </script>
+<script defer src="js/neon-city-owner.js?v=3"></script>
 </body>
 </html>
