@@ -38,8 +38,11 @@
         const session = await sb.auth.getSession();
         const uid = session.data?.session?.user?.id;
         if (session.error || !uid || id !== revision) return;
-        const access = await sb.rpc('ga_is_my_owner_v1');
-        if (access.error || access.data !== true || id !== revision) return;
+        const access = await fetch('https://geoarmy.duckdns.org/api/neon-city-web/v1/acceso',{
+          headers:{Authorization:'Bearer '+session.data.session.access_token},credentials:'omit',
+          referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(10000)
+        });
+        if (!access.ok || (await access.json()).acceso!==true || id!==revision) return;
         const current = await sb.auth.getSession();
         if (id === revision && !current.error && current.data?.session?.user?.id === uid) paint(true);
       } catch { if (id === revision) paint(false); }
