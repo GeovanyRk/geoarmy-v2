@@ -34,8 +34,6 @@
       const current = await session();
       if (!current || id !== revision) return;
       uid = current.user.id;
-      const rpc = await sb.rpc('ga_is_my_owner_v1');
-      if (rpc.error || rpc.data !== true || id !== revision) return;
       const response = await call(id,'GET','vista');
       if (!response.ok) throw Error();
       const {html} = await response.json();
