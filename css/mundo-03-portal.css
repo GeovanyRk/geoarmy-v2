@@ -1,0 +1,88 @@
+/* =====================================================================================================
+   Mundo 03 — Fortnite · ENTRADA EXTERIOR en la portada (portal dimensional con forma de infinito ∞)
+   Prefijo m3f-. NO reutiliza ni modifica .v3-world-locked / .v3-world-planet-img (las comparten otros mundos).
+   Sin fondo, sin borde, sin recorte circular: solo la imagen con su transparencia real.
+   ===================================================================================================== */
+.v3-world-slide-03 .m3f-entry {
+  --m3f-w: 340px;                                   /* ancho del portal (escritorio ≤1700px) */
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: var(--m3f-w); max-width: 100%; flex-shrink: 0;
+  text-decoration: none; color: #eaf2ff; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; outline: none;
+}
+@media (min-width: 1701px) { .v3-world-slide-03 .m3f-entry { --m3f-w: 480px; } }
+@media (max-width: 1300px) { .v3-world-slide-03 .m3f-entry { --m3f-w: min(360px, 86vw); } }
+/* Escritorio: el hueco que ocupa en la fila es EXACTAMENTE el del planeta bloqueado anterior (300px / 460px),
+   así los Mundos 01 y 02 no se desplazan ni un píxel; el portal es algo más ancho y sobresale con margen negativo. */
+@media (min-width: 1301px) { .v3-world-slide-03 .m3f-entry { margin-inline: calc((300px - var(--m3f-w)) / 2); } }
+@media (min-width: 1701px) { .v3-world-slide-03 .m3f-entry { margin-inline: calc((460px - var(--m3f-w)) / 2); } }
+
+/* Móvil/tablet: el carrusel (.v3-orbit-wrap, overflow-x:auto) recorta lo que sale de su caja; el portal se
+   hace un poco más estrecho y el resplandor menos expansivo para que el difuminado se apague antes del borde. */
+@media (max-width: 560px) {
+  .v3-world-slide-03 .m3f-entry { --m3f-w: min(280px, 70vw); }
+  .m3f-portal .m3f-portal-glow { left: 0; top: 0; width: 100%; height: 100%; --m3f-ps: 1.03; filter: blur(9px) saturate(1.5) brightness(1.15); }
+}
+
+@media (max-width: 380px) {
+  .v3-world-slide-03 .m3f-entry { --m3f-w: min(250px, 64vw); }
+}
+
+/* Flotación suave: solo transform (barato para la GPU) */
+.m3f-portal {
+  position: relative; display: block; width: 100%; aspect-ratio: 1200 / 659;
+  animation: m3fFloat 6.5s ease-in-out infinite; will-change: transform;
+}
+.m3f-portal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.m3f-portal-img {
+  position: relative; z-index: 1; filter: brightness(1) saturate(1.04);
+  transition: filter .35s ease;
+}
+/* Pulsación de energía: copia difuminada de la propia imagen (sigue la forma del ∞, no es un fondo).
+   Solo anima opacity/transform. */
+.m3f-portal .m3f-portal-glow {
+  /* caja más grande que la imagen (object-fit:contain la mantiene centrada): así el difuminado no se corta en el borde */
+  position: absolute; left: -9%; top: -18%; width: 118%; height: 136%; z-index: 0; pointer-events: none;
+  filter: blur(20px) saturate(1.5) brightness(1.15); opacity: .5;
+  animation: m3fPulse 3.8s ease-in-out infinite;
+  /* El resplandor se desvanece dentro de su propia caja: nunca queda un borde recto, ni siquiera cuando el
+     carrusel móvil (overflow:auto) recorta lo que sobresale. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+
+/* Hover / foco / pulsación: un poco más de brillo */
+@media (hover: hover) {
+  .m3f-entry:hover .m3f-portal-img { filter: brightness(1.18) saturate(1.12); }
+  .m3f-entry:hover .m3f-portal-glow { opacity: .8; }
+  .m3f-entry:hover .m3f-name { filter: brightness(1.2) drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
+}
+.m3f-entry:focus-visible .m3f-portal-img, .m3f-entry:active .m3f-portal-img { filter: brightness(1.18) saturate(1.12); }
+.m3f-entry:focus-visible .m3f-portal-glow, .m3f-entry:active .m3f-portal-glow { opacity: .8; }
+.m3f-entry:focus-visible .m3f-name { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Etiqueta bajo el portal (texto HTML real, sin contenedor) */
+.m3f-eyebrow {
+  margin-top: 10px; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 11px;
+  letter-spacing: .32em; text-indent: .32em; color: #7fb0f5; text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);
+}
+.m3f-name {
+  margin-top: 4px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 27px); letter-spacing: .16em; text-indent: .16em;
+  background: linear-gradient(90deg, #5ee7ff 0%, #a97bff 55%, #ff6ad5 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.7)); transition: filter .35s ease;
+}
+
+@keyframes m3fFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes m3fPulse { 0%, 100% { opacity: .38; transform: scale(1); } 50% { opacity: .72; transform: scale(var(--m3f-ps, 1.06)); } }
+@media (prefers-reduced-motion: reduce) {
+  .m3f-portal, .m3f-portal .m3f-portal-glow { animation: none; }
+  .m3f-portal .m3f-portal-glow { opacity: .5; }
+}
+
+/* Presentación en producción: el portal no abre hasta la autorización de lanzamiento. */
+.v3-world-slide-03 .m3f-entry--locked { cursor: default; }
+.v3-world-slide-03 .m3f-entry--locked .m3f-name { font-size: clamp(16px, 2.1vw, 24px); letter-spacing: .10em; text-indent: .10em; }
+.v3-world-slide-03 .m3f-entry--locked .m3f-status { margin-top: 7px; font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .14em; color: #b9c8e2; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
