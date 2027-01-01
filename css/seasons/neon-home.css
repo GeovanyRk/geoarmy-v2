@@ -1,13 +1,12 @@
-html[data-ga-season="enero-2027"] .v3-page {
+html[data-ga-neon="enero-2027"] .v3-page {
   background: #030311 url("../../assets/neon/fondo.webp") center / 100% 100% no-repeat;
 }
-html[data-ga-season="enero-2027"] .v3-globe-wrap picture img {
+html[data-ga-neon="enero-2027"] .v3-globe-wrap picture img {
   aspect-ratio: 3/4;
   object-fit: contain;
   mask-image: none;
 }
-html[data-ga-season="enero-2027"] .ga-unknown-art img { filter: none; }
-html[data-ga-season="enero-2027"] .v3-world-slide-03 .v3-world-locked {
+html[data-ga-neon="enero-2027"] #gaWorld02Closed {
   height: auto;
   opacity: 1;
 }
@@ -20,14 +19,14 @@ html[data-ga-season="enero-2027"] .v3-world-slide-03 .v3-world-locked {
   .ga-city:hover img { transform: translateY(-5px) scale(1.035); }
 }
 @media (max-width: 760px) {
-  html[data-ga-season="enero-2027"] .v3-page { background-size: 150% 100%; }
+  html[data-ga-neon="enero-2027"] .v3-page { background-size: 150% 100%; }
 }
 @media (prefers-reduced-motion:reduce) {
-  html[data-ga-season="enero-2027"] :is(.v3-world-locked,.v3-globe-wrap,.ga-unknown-art,.v3-stars) { animation: none; }
+  html[data-ga-neon="enero-2027"] :is(.v3-world-locked,.v3-globe-wrap,.ga-unknown-art,.v3-stars) { animation: none; }
 }
 
 /* Cabecera y racha de enero. Se conservan los estados de index-racha.js. */
-html[data-ga-season="enero-2027"] .v3-nav .v3-join-btn {
+html[data-ga-neon="enero-2027"] .v3-nav .v3-join-btn {
   --edge: #41edff;
   --halo: #00dfff44;
   color: #f5feff !important;
@@ -35,9 +34,9 @@ html[data-ga-season="enero-2027"] .v3-nav .v3-join-btn {
   box-shadow: inset 0 0 0 1px var(--edge),0 0 14px var(--halo);
   text-shadow: 0 0 8px var(--edge);
 }
-html[data-ga-season="enero-2027"] .v3-nav .v3-join-btn[href*="twitch.tv"] { --edge: #ff60de; --halo: #ff28cb44; }
-html[data-ga-season="enero-2027"] .v3-nav .v3-join-btn:hover { box-shadow: inset 0 0 0 1px white,0 0 16px var(--edge); }
-html[data-ga-season="enero-2027"] .ga-racha {
+html[data-ga-neon="enero-2027"] .v3-nav .v3-join-btn[href*="twitch.tv"] { --edge: #ff60de; --halo: #ff28cb44; }
+html[data-ga-neon="enero-2027"] .v3-nav .v3-join-btn:hover { box-shadow: inset 0 0 0 1px white,0 0 16px var(--edge); }
+html[data-ga-neon="enero-2027"] .ga-racha {
   --r-orange: #ff5fdc;
   --r-gold: #77f6ff;
   --r-mute: #cfccff;
@@ -47,18 +46,29 @@ html[data-ga-season="enero-2027"] .ga-racha {
               linear-gradient(115deg,#ff54df,#885fff 48%,#38edff) border-box;
   box-shadow: -5px 0 22px #ff18cb25,5px 0 22px #00eaff26,0 10px 26px #0007;
 }
-html[data-ga-season="enero-2027"] .ga-racha-flame { filter: drop-shadow(0 0 7px #ff39dca8); }
-html[data-ga-season="enero-2027"] #gaRfl1 stop:first-child { stop-color: #942eff; }
-html[data-ga-season="enero-2027"] #gaRfl1 stop:nth-child(2) { stop-color: #ff36cd; }
-html[data-ga-season="enero-2027"] #gaRfl1 stop:last-child { stop-color: #ffaeff; }
-html[data-ga-season="enero-2027"] #gaRfl2 stop:first-child { stop-color: #27eaff; }
-html[data-ga-season="enero-2027"] #gaRfl2 stop:last-child { stop-color: white; }
-html[data-ga-season="enero-2027"] .ga-racha-n { text-shadow: 0 0 12px #46ebff99; }
-html[data-ga-season="enero-2027"] .ga-racha:is([data-state="pending"],[data-state="new"]) .ga-racha-status { color: #ffe0fa; }
-html[data-ga-season="enero-2027"] .ga-racha:is([data-state="pending"],[data-state="new"]) .ga-racha-cta {
+html[data-ga-neon="enero-2027"] .ga-racha-flame { filter: drop-shadow(0 0 7px #ff39dca8); }
+html[data-ga-neon="enero-2027"] #gaRfl1 stop:first-child { stop-color: #942eff; }
+html[data-ga-neon="enero-2027"] #gaRfl1 stop:nth-child(2) { stop-color: #ff36cd; }
+html[data-ga-neon="enero-2027"] #gaRfl1 stop:last-child { stop-color: #ffaeff; }
+html[data-ga-neon="enero-2027"] #gaRfl2 stop:first-child { stop-color: #27eaff; }
+html[data-ga-neon="enero-2027"] #gaRfl2 stop:last-child { stop-color: white; }
+html[data-ga-neon="enero-2027"] .ga-racha-n { text-shadow: 0 0 12px #46ebff99; }
+html[data-ga-neon="enero-2027"] .ga-racha:is([data-state="pending"],[data-state="new"]) .ga-racha-status { color: #ffe0fa; }
+html[data-ga-neon="enero-2027"] .ga-racha:is([data-state="pending"],[data-state="new"]) .ga-racha-cta {
   color: #090820;
   background: linear-gradient(108deg,#51f5ff,#b7a5ff 53%,#ff83df);
   box-shadow: 0 0 15px #786aff59;
 }
-html[data-ga-season="enero-2027"] .ga-racha[data-state="done"] .ga-racha-cta { color: var(--r-lime); border-color: #5effcdaa; background: #05232c; }
-html[data-ga-season="enero-2027"] :is(.ga-racha-cta,.v3-nav .v3-join-btn):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+html[data-ga-neon="enero-2027"] .ga-racha[data-state="done"] .ga-racha-cta { color: var(--r-lime); border-color: #5effcdaa; background: #05232c; }
+html[data-ga-neon="enero-2027"] :is(.ga-racha-cta,.v3-nav .v3-join-btn):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+html[data-ga-neon="enero-2027"] :is(.v3-nebula,#wlOnePieceWorld) { display:none !important; }
+html[data-ga-neon="enero-2027"] #gaWorld02Closed { overflow:visible; }
+html[data-ga-neon="enero-2027"] .ga-city { max-width:min(74vw,360px); }
+@media (min-width:1301px) {
+  html[data-ga-neon="enero-2027"] #v3WorldRow > .v3-world-slide-03 { order:1; }
+  html[data-ga-neon="enero-2027"] #v3WorldRow > .v3-world-slide-02 { order:3; }
+}
+@media (min-width:1701px) {
+  html[data-ga-neon="enero-2027"] .ga-city { max-width:430px; }
+}
