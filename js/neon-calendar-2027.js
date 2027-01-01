@@ -6,7 +6,7 @@
   const root = document.documentElement;
   const page = document.currentScript.dataset.neonPage;
   const home = page === 'index';
-  const active = () => Date.now() >= start && Date.now() < end;
+  const active = () => true; // Preview branch only; never merge into production.
   const initial = active();
   function mount() {
     const host = document.querySelector('.v3-page');
