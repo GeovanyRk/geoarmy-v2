@@ -879,7 +879,7 @@
       const panel = document.getElementById('gaExchange');
       const access = await sb.rpc('ga_is_my_owner_v1');
       if (seq !== walletSeq || access.error || access.data !== true) return;
-      const connected = false; // Solo tras verificar la función privada.
+      const connected = true; // Acceso OWNER validado por el servidor.
       const current = () => seq === walletSeq && gxActor === userId;
       if(!current()) return;
       const submit=panel.querySelector('.gx-submit'), state=panel.querySelector('[role=status]');
