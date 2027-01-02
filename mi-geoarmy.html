@@ -877,9 +877,9 @@
     }
     async function showExchange(sb, seq, positions, userId) {
       const panel = document.getElementById('gaExchange');
-      const access = await sb.rpc('ga_is_my_owner_v1');
-      if (seq !== walletSeq || access.error || access.data !== true) return;
-      const connected = true; // Acceso OWNER validado por el servidor.
+      const session = await sb.auth.getSession();
+      if (seq !== walletSeq || session.error || session.data?.session?.user?.id !== userId) return;
+      const connected = true; // Acceso a perfiles registrados validado por el servidor.
       const current = () => seq === walletSeq && gxActor === userId;
       if(!current()) return;
       const submit=panel.querySelector('.gx-submit'), state=panel.querySelector('[role=status]');
@@ -934,7 +934,7 @@
       panel.hidden=false;
       if(!connected) return;
       async function call(body){
-        const {data,error}=await sb.functions.invoke('neon-exchange-v1',{body});
+        const {data,error}=await sb.functions.invoke('neon-exchange-v1',{body:{...body,actor:userId}});
         if(error||!data||!current()) throw Error('PENDING');
         return data;
       }
