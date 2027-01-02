@@ -112,3 +112,61 @@
 .v3-planet-nav a.ga-plus-pin[hidden] { display: none !important; }
 
 .v3-planet-nav a.ga-plus-pin .ga-plus-pin__art{width:90%;height:90%;object-fit:contain;position:absolute;inset:5%;transform:none;max-width:none;max-height:none;}
+
+/* NEON EMPIRE — emblema aprobado, solamente geoarmy-v2.
+   El nombre está integrado en el arte; aria-label sigue en el enlace. */
+.v3-planet-nav #gaPlusPin .ga-plus-pin__gem {
+  width: clamp(96px, 11vw, 132px);
+  height: auto;
+  aspect-ratio: 656 / 574;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.v3-planet-nav #gaPlusPin .ga-plus-pin__art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+}
+.v3-planet-nav #gaPlusPin:hover .ga-plus-pin__gem,
+.v3-planet-nav #gaPlusPin:focus-visible .ga-plus-pin__gem {
+  box-shadow: none;
+  transform: scale(1.12);
+}
+.v3-planet-nav #gaPlusPin:focus-visible { outline-color: #67efff; }
+.v3-planet-nav #gaPlusPin[data-plus="open"] .ga-plus-pin__gem {
+  animation: gaPlusNeonPulse 3.2s ease-in-out infinite;
+}
+@keyframes gaPlusNeonPulse {
+  0%, 100% { filter: drop-shadow(0 0 3px #47eaff66); }
+  50% { filter: drop-shadow(0 0 8px #ff4de8aa); }
+}
+.v3-planet-nav #gaPlusPin[data-plus="locked"] .ga-plus-pin__art {
+  filter: saturate(.62) brightness(.78);
+}
+.v3-planet-nav #gaPlusPin[data-plus="unverified"] .ga-plus-pin__gem {
+  outline: 1px dashed #e6c872;
+  outline-offset: 1px;
+  border-radius: 12px;
+}
+.v3-planet-nav #gaPlusPin .ga-plus-pin__lock,
+.v3-planet-nav #gaPlusPin[data-plus="unverified"] .ga-plus-pin__gem::after {
+  z-index: 2;
+}
+@media (max-width: 560px) {
+  .v3-planet-nav #gaPlusPin .ga-plus-pin__gem { width: clamp(72px, 21vw, 96px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-planet-nav #gaPlusPin .ga-plus-pin__gem { transition: none; }
+  .v3-planet-nav #gaPlusPin[data-plus="open"] .ga-plus-pin__gem { animation: none; }
+  .v3-planet-nav #gaPlusPin:hover .ga-plus-pin__gem,
+  .v3-planet-nav #gaPlusPin:focus-visible .ga-plus-pin__gem { transform: none; }
+}
