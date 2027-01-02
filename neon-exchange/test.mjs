@@ -17,7 +17,7 @@ for(const enabled of [false,true]){
  const storage={getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v),removeItem:k=>cache.delete(k)}
  let done=0, ids=[]
  const api=new Function('document','localStorage','loadWallets',
-   'var walletSeq=1;'+fragment.replace('const connected = false;', 'const connected = '+enabled+';')+
+   'var walletSeq=1;'+fragment.replace(/const connected = (true|false);/, 'const connected = '+enabled+';')+
    'gxActor="actor";return {showExchange,gxClear}') (document,storage,()=>done++)
  const pos={available_to_redeem:1300,balance:1400,reserved:100,can_redeem:true,debt:0,pending_penalty:0}
  const positions={OWCOINS:pos,VBUCKS:pos}
