@@ -153,6 +153,23 @@
   </style>
   <script defer src="js/navidad-perfiles-2026.js?v=20261201"></script>
   <script src="js/neon-calendar-2027.js?v=2" data-neon-page="mi-geoarmy"></script>
+<style>
+#gaExchange[hidden]{display:none!important}
+#gaExchange{background:linear-gradient(115deg,#0c1728,#211432);border:1px solid #5a488b;border-radius:18px;padding:clamp(14px,3vw,26px);color:#eff5ff;margin:16px 0}
+#gaExchange h3{letter-spacing:.09em;color:#7efbea;margin:0}
+#gaExchange p{margin:14px 0 7px}
+#gaExchange div{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#gaExchange button{background:#15192e;border:1px solid #63547e;color:inherit;font:inherit;font-weight:600;padding:12px 4px;border-radius:12px;cursor:pointer}
+#gaExchange button[aria-pressed=true]{background:#153c46;border-color:#64fbe1;color:#81ffed}
+#gaExchange button:focus-visible{outline:2px solid #ff9be6}
+#gaExchange small{display:block;color:#cad3ef;font-size:13px;font-weight:400;margin-top:5px}
+#gaExchange output{display:block;padding:14px 0;color:#ffb6ed}
+@media(min-width:760px){#gaExchange .gx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#gaExchange [hidden]{display:none!important}
+#gaExchange button:disabled{opacity:.5;cursor:default}
+#gaExchange .gx-submit{margin:12px 0;padding:12px 16px;border-color:#7efbea}
+#gaExchange summary{cursor:pointer}
+</style>
 </head>
 <body>
 
@@ -288,6 +305,16 @@
         </div>
       </div>
 
+      <section id="gaExchange" hidden aria-label="Neon Exchange">
+        <h3>NEON EXCHANGE</h3>
+        <p>Quiero recibir</p><div class="gx-tabs"></div>
+        <p class="gx-info"></p><div class="gx-grid"></div>
+        <output aria-live="polite"></output>
+        <small>Sin comisión. El costo se redondea hacia arriba a monedas enteras. La entrega se solicita por separado.</small>
+        <button type="button" class="gx-submit" hidden>Confirmar cambio</button>
+        <p role="status">Conversiones deshabilitadas.</p>
+        <details hidden><summary>Últimos 50 cambios</summary><ol></ol></details>
+      </section>
       <!-- Mis solicitudes: historial de redemption_requests del propio usuario. -->
       <div class="v3-table-wrap" id="misSolicitudes">
         <div class="v3-now-header v3-now-header-sm"><span class="v3-now-ic">📨</span>Mis solicitudes</div>
@@ -838,6 +865,134 @@
     // ninguna deuda ni se descuenta nada. Si la lectura falla NO se muestra ningún saldo de esas monedas (nunca un saldo falso).
     // TWITCH_SUB queda con su lectura de siempre (wallet_balances) y GCOIN no se toca (tarjeta G-Coins de arriba, tienda-server).
     var DEBT_CURRENCIES = ['VBUCKS', 'OWCOINS', 'PAYPAL_USD'];
+    let gxActor=null;
+    function gxClear(){
+      const panel=document.getElementById('gaExchange');
+      panel.hidden=true;
+      panel.querySelector('ol').replaceChildren();
+      panel.querySelector('output').textContent='';
+      panel.querySelector('.gx-info').textContent='';
+      panel.querySelector('.gx-submit').onclick=null;
+      gxActor=null;
+    }
+    async function showExchange(sb, seq, positions, userId) {
+      const panel = document.getElementById('gaExchange');
+      const session = await sb.auth.getSession();
+      if (seq !== walletSeq || session.error || session.data?.session?.user?.id !== userId) return;
+      const connected = true; // Acceso a perfiles registrados validado por el servidor.
+      const current = () => seq === walletSeq && gxActor === userId;
+      if(!current()) return;
+      const submit=panel.querySelector('.gx-submit'), state=panel.querySelector('[role=status]');
+      const log=panel.querySelector('details'), list=panel.querySelector('ol');
+      const key='gx1.pending.'+userId;
+      let selected=null, pending=null, ready=false, busy=false;
+      submit.hidden=true; submit.disabled=true; log.hidden=true; list.replaceChildren();
+      state.textContent='Conversiones deshabilitadas.';
+      const labels = {VBUCKS:'pavos', OWCOINS:'OW Coins'};
+      const targets = {VBUCKS:[200,500,800,1000,1500,2000], OWCOINS:[500,1000,2000]};
+      const tabs = panel.querySelector('.gx-tabs'), grid = panel.querySelector('.gx-grid');
+      const result = panel.querySelector('output'), info = panel.querySelector('.gx-info');
+      function choice(parent, label, active, handler) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.onclick = () => { if(current()&&!busy&&!pending) handler(); };
+        parent.append(btn);
+        return btn;
+      }
+      function render(to) {
+        const v = to === 'VBUCKS', from = v ? 'OWCOINS' : 'VBUCKS';
+        const p = positions[from], unit = labels[from];
+        const available = p && p !== 'invalid' ? Math.min(p.available_to_redeem,p.balance-p.reserved) : null;
+        selected=null; submit.hidden=true;
+        tabs.replaceChildren(); grid.replaceChildren();
+        result.textContent = 'Selecciona cuánto quieres recibir.';
+        info.textContent = available === null ? 'Saldo pendiente de verificación' : 'Disponible · '+available.toLocaleString('es-MX')+' '+unit;
+        for (const key of Object.keys(labels)) choice(tabs,labels[key],key===to,()=>render(key));
+        for (const amount of targets[to]) {
+          const cost = Math.ceil(amount*(v?5:13)/(v?13:5));
+          const btn = choice(grid,amount.toLocaleString('es-MX')+' '+labels[to],false,()=>{
+            selected={action:'convert',to,received:amount,cost};
+            submit.hidden=!ready;
+            submit.disabled=available===null||available<cost||!p.can_redeem||
+              ![positions.VBUCKS,positions.OWCOINS].every(x=>x&&x.debt===0&&x.pending_penalty===0);
+            if(ready) state.textContent=submit.disabled?'Revisa el saldo disponible y las restricciones de tu billetera.':'Revisa el costo antes de confirmar.';
+            submit.textContent='Confirmar · '+cost+' '+unit+' → '+amount+' '+labels[to];
+            for (const b of grid.children) b.setAttribute('aria-pressed',String(b===btn));
+            result.textContent = 'Costo · '+cost.toLocaleString('es-MX')+' '+unit;
+            if (available !== null) result.textContent += available >= cost ?
+              '   ·   Te quedarían '+(available-cost).toLocaleString('es-MX')+' '+unit :
+              '   ·   Te faltan '+(cost-available).toLocaleString('es-MX')+' '+unit;
+          });
+          const detail=document.createElement('small');
+          detail.textContent='Por '+cost.toLocaleString('es-MX')+' '+unit;
+          btn.append(detail);
+        }
+      }
+      render('VBUCKS');
+      panel.hidden=false;
+      if(!connected) return;
+      async function call(body){
+        const {data,error}=await sb.functions.invoke('neon-exchange-v1',{body:{...body,actor:userId}});
+        if(error||!data||!current()) throw Error('PENDING');
+        return data;
+      }
+      function retry(){
+        submit.hidden=false; submit.disabled=false;
+        submit.textContent='Reintentar el mismo cambio';
+        state.textContent='Resultado pendiente. Reintenta con la misma referencia para evitar duplicados.';
+      }
+      try {
+        const data=await call({action:'history'});
+        if(!current()||!Array.isArray(data.history)) return;
+        for(const r of data.history){
+          const item=document.createElement('li');
+          item.textContent=new Date(r.at).toLocaleString('es-MX')+' · '+r.cost+' '+labels[r.from]+' → '+r.received+' '+labels[r.to];
+          list.append(item);
+        }
+        log.hidden=!data.history.length;
+        pending=JSON.parse(localStorage.getItem(key)||'null');
+        if(pending&&data.history.some(r=>r.id===pending.id)){
+          localStorage.removeItem(key); pending=null;
+        }
+        ready=true;
+        if(pending){
+          result.textContent=pending.cost+' '+labels[pending.to==='VBUCKS'?'OWCOINS':'VBUCKS']+' → '+pending.received+' '+labels[pending.to];
+          retry();
+        } else {
+          render('VBUCKS');
+          state.textContent=data.history.length?'':'Aún no tienes cambios registrados.';
+        }
+      } catch { return; }
+      submit.onclick=async()=>{
+        if(!ready||!current()||busy||submit.disabled||(!selected&&!pending)) return;
+        busy=true;submit.disabled=true;
+        try {
+          if(!pending){
+            const request={...selected,id:crypto.randomUUID()};
+            localStorage.setItem(key,JSON.stringify(request));
+            pending=request;
+          }
+          state.textContent='Procesando cambio…';
+          const data=await call(pending);
+          if(!current()) return;
+          if(data.error){
+            const errors={INSUFFICIENT:'Saldo insuficiente.',REVIEW:'Revisa las deudas o penalizaciones pendientes.',REQUOTE:'El costo cambió.',INVALID:'Cantidad no válida.',CONFLICT:'Referencia ya utilizada. Revisa el historial.'};
+            if(!Object.hasOwn(errors,data.error)) throw Error();
+            localStorage.removeItem(key); pending=null; submit.hidden=true;
+            state.textContent=errors[data.error]; return;
+          }
+          if(data.id!==pending.id||data.to!==pending.to||data.received!==pending.received||data.cost!==pending.cost) throw Error();
+          localStorage.removeItem(key); pending=null; submit.hidden=true;
+          state.textContent='Cambio registrado.';
+          await loadWallets(sb,userId);
+        }catch{
+          if(current()&&pending) retry();
+          else if(current()) state.textContent='Activa el almacenamiento local para confirmar.';
+        }finally{busy=false}
+      };
+    }
     var walletSeq = 0;
     var redemptionCapacityUid = null, redemptionCapacitySeq = 0;
     function capacityNote(cur) {
@@ -978,6 +1133,7 @@
       if (!grid) return;
       var seq = ++walletSeq;
       redemptionCapacityUid = userId;
+      gxClear(); gxActor=userId;
       var res = await sb.from('wallet_balances').select('currency_code, balance, reserved').eq('profile_id', userId);
       if (seq !== walletSeq) return;
       if (res.error) {
@@ -1006,6 +1162,7 @@
       }
 
       // Visibilidad de tarjetas solamente; conservar el catálogo completo para historial y canjes futuros.
+      if (posState === 'ok' && gxActor===userId) showExchange(sb,seq,posByCode,userId).catch(function(){});
       grid.innerHTML = WALLET_CURRENCIES.filter(function (cur) {
         return cur.code === 'VBUCKS' || cur.code === 'OWCOINS';
       }).map(function (cur) {
@@ -1833,6 +1990,7 @@
       window.addEventListener('focus', refreshCapacityVisible);
       sb.auth.onAuthStateChange(function (event, authSession) {
         var nextUid = authSession && authSession.user ? authSession.user.id : null;
+        if(gxActor && gxActor!==nextUid) gxClear();
         if (nextUid !== redemptionCapacityUid) { redemptionCapacityUid = null; redemptionCapacitySeq++; }
         // Fase 1A: con el uid que trae el propio evento (sin consultar nada), un cierre de sesión o cambio de
         // cuenta oculta y limpia de inmediato los datos privados; TOKEN_REFRESHED del mismo usuario no recarga.
