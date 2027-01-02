@@ -5,13 +5,13 @@
   if (!sb?.auth || window.top !== window.self) return;
   const api = 'https://geoarmy.duckdns.org/api/neon-city-web/v1/';
   let revision = 0, port, timer, controller, uid;
-  function reset() {
+  function reset(message = '🔒 PRÓXIMAMENTE') {
     ++revision;
     clearTimeout(timer);
     controller?.abort();
     port?.close();
     uid = null;
-    root.textContent = '🔒 PRÓXIMAMENTE';
+    root.textContent = message;
   }
   async function session() {
     const {data,error} = await sb.auth.getSession();
@@ -32,7 +32,8 @@
   async function load(id) {
     try {
       const current = await session();
-      if (!current || id !== revision) return;
+      if (id !== revision) return;
+      if (!current) { reset(); return; }
       uid = current.user.id;
       const response = await call(id,'GET','vista');
       if (!response.ok) throw Error();
@@ -64,7 +65,7 @@
     } catch { if (id===revision) reset(); }
   }
   function refresh(){
-    reset();
+    reset('Cargando NEON CITY…');
     controller = new AbortController();
     const id = revision;
     timer = setTimeout(()=>load(id),0);
