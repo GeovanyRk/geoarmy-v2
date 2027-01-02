@@ -1,0 +1,72 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'"><title>Metas · GEO ARMY</title><meta name="color-scheme" content="light"><link rel="stylesheet" href="css/metas.css?v=20261226-1"></head><body>
+<header class="top"><div class="top-inner"><a class="brand" href="index.html"><img src="logo.png" alt="" width="38" height="38"><span>GEO ARMY</span></a><a href="index.html" class="back"><span aria-hidden="true">←</span> Volver al mundo</a></div></header>
+<main class="container">
+<section id="gate" class="gate" aria-live="polite"><div class="gate-symbol">◎</div><h1 id="gate-title">Metas</h1><p id="gate-message">Comprobando acceso seguro…</p><button id="login" hidden>Iniciar sesión con Twitch</button><button id="retry" class="secondary" hidden>Reintentar</button></section>
+<section id="workspace" hidden>
+  <div class="hero">
+    <div class="hero-copy"><h1>Metas<span>.</span></h1><p>Compartimos lo que queremos lograr. Nuestro progreso es personal.</p></div>
+    <div class="hero-actions"><span class="private-label"><span class="lock-symbol" aria-hidden="true"></span> Progreso privado</span><button type="button" id="new-goal"><span class="plus" aria-hidden="true">+</span> Nueva meta</button></div>
+  </div>
+  <p id="notice" role="status" aria-live="polite" class="notice" hidden></p>
+  <nav class="metas-tabs" aria-label="Secciones de Metas">
+    <button type="button" id="wall-tab" aria-pressed="true">Muro de metas</button>
+    <button type="button" id="personal-tab" aria-pressed="false">Mis metas</button>
+  </nav>
+  <section id="wall-view" class="wall-view" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <div><h2 id="wall-title">Lo que queremos lograr</h2><p>Los títulos que los miembros comparten. Sin mediciones, estados ni detalles personales.</p></div>
+      <div class="wall-head-actions"><span id="wall-count" class="wall-count" aria-live="polite"></span><button type="button" id="wall-manage" class="secondary" aria-expanded="false" aria-controls="wall-own" hidden>Gestionar mis metas</button></div>
+    </div>
+    <section id="wall-own" class="wall-own" aria-labelledby="wall-own-title" hidden><h3 id="wall-own-title">Mis metas compartidas</h3><ul id="wall-own-list" class="wall-own-list"></ul></section>
+    <div id="wall-status" class="wall-status" role="status">Consultando metas…</div>
+    <div id="wall-list" class="wall-list" aria-live="polite"></div>
+    <button type="button" id="wall-more" class="secondary" hidden>Ver más metas</button>
+    <button type="button" id="wall-retry" class="secondary" hidden>Reintentar</button>
+    <button type="button" id="wall-create" class="secondary" hidden>Publicar una meta</button>
+  </section>
+  <div id="personal-view" hidden>
+  <div class="layout">
+   <aside class="goals-panel">
+     <div class="panel-head index-head"><h2>Mis objetivos</h2><select id="filter" aria-label="Filtrar metas"><option value="all">Todas</option><option value="active">En progreso</option><option value="completed">Completadas</option><option value="paused">En pausa</option></select></div>
+     <div id="goals-list" class="goals-list"></div><div id="goals-empty" class="index-empty" hidden>No hay metas para mostrar.</div>
+     <div class="summary" aria-label="Resumen de mis metas">
+       <div><strong id="active-count">0</strong><span>En progreso</span></div>
+       <div><strong id="complete-count">0</strong><span>Completadas</span></div>
+       <div><strong id="paused-count">0</strong><span>En pausa</span></div>
+       <div><strong id="entry-count">0</strong><span>Registros</span></div>
+     </div>
+   </aside>
+   <section class="panel detail empty-page" id="detail-empty">
+     <div class="empty-intro">
+       <div class="notebook-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+       <h2>¿Qué quieres<br> lograr?</h2>
+       <p>Elige algo que sea importante para ti. Crea una meta y vuelve cuando tengas un avance que quieras recordar.</p>
+       <button type="button" id="start-goal" class="secondary">Crear una meta <span aria-hidden="true">↗</span></button>
+     </div>
+     <div class="starter-list" aria-label="Empezar por una categoría">
+       <h3>Empieza por una categoría</h3>
+       <button type="button" class="starter-item" data-starter-category="personal"><span class="starter-mark mark-personal" aria-hidden="true"></span><span>Personal<small>Hábitos, experiencias y objetivos</small></span><span aria-hidden="true">↗</span></button>
+       <button type="button" class="starter-item" data-starter-category="aprendizaje"><span class="starter-mark mark-learning" aria-hidden="true"></span><span>Aprendizaje<small>Idiomas, cursos o lectura</small></span><span aria-hidden="true">↗</span></button>
+       <button type="button" class="starter-item" data-starter-category="finanzas"><span class="starter-mark mark-finance" aria-hidden="true"></span><span>Finanzas<small>Ahorro y objetivos económicos</small></span><span aria-hidden="true">↗</span></button>
+       <button type="button" class="starter-item" data-starter-category="salud"><span class="starter-mark mark-project" aria-hidden="true"></span><span>Bienestar<small>Rutinas y cuidado personal</small></span><span aria-hidden="true">↗</span></button>
+     </div>
+   </section>
+   <section class="panel detail" id="detail" hidden>
+    <div class="panel-head selected-head"><div><div class="tags"><span class="tag" id="detail-category"></span><span class="tag status" id="detail-status"></span><span class="tag share-status" id="detail-share"></span></div><h2 id="detail-title" tabindex="-1"></h2><p id="detail-description" class="description"></p></div><div class="actions"><button id="edit-goal" class="secondary" type="button">Editar</button><button id="delete-goal" class="ghost danger" type="button">Eliminar</button></div></div>
+    <div class="detail-stats" id="detail-stats"></div>
+    <div class="chart-wrap" id="chart-wrap" hidden><div class="panel-head"><h3>Evolución</h3><span id="chart-label" class="muted"></span></div><svg id="chart" viewBox="0 0 620 250" role="img" aria-label="Gráfica de mediciones" preserveAspectRatio="xMidYMid meet"></svg><p id="chart-empty" class="muted"></p></div>
+    <div class="panel-head progress-head"><h3>Estado de la meta</h3><div class="actions"><button id="pause-goal" class="secondary" type="button">Pausar</button><button id="complete-goal" class="secondary" type="button">Completar</button></div></div>
+    <form id="entry-form" class="entry-form"><h3 id="entry-heading">Registrar avance</h3><div class="entry-grid"><label>Fecha<input id="entry-date" type="date" required></label><label id="entry-value-label" hidden>Valor <span id="entry-unit"></span><input id="entry-value" type="number" step="any" inputmode="decimal"></label></div><label id="entry-note-label">Nota (opcional)<textarea id="entry-note" rows="2" maxlength="1000" placeholder="¿Qué quieres recordar de este registro?"></textarea></label><div class="actions"><button id="entry-submit" type="submit">Guardar registro</button><button id="cancel-entry-edit" type="button" class="secondary" hidden>Cancelar edición</button></div></form>
+    <div class="history"><div class="panel-head"><h3>Historial</h3><span class="muted" id="history-count"></span></div><div id="history-list"></div><p id="history-empty" class="muted" hidden>Aún no hay registros.</p></div>
+   </section>
+  </div>
+  </div>
+  <aside class="privacy"><span class="lock-symbol" aria-hidden="true"></span><div><strong>Tu espacio, tus datos.</strong> Los miembros con sesión de Twitch pueden ver únicamente el título que aceptas compartir y tu nombre de Twitch. Descripción, mediciones, estados y registros permanecen privados. Puedes editar o retirar un título compartido desde el muro, o eliminar definitivamente la meta desde el muro o Mis metas. Si detectas contenido inapropiado o necesitas una copia de tus datos, contacta con la administración en privado. El registro de peso es opcional para adultos, no recomienda un peso ni una dieta. <a href="privacidad.html">Política de privacidad</a>.</div></aside>
+</section>
+</main>
+<dialog id="goal-dialog" class="dialog"><form id="goal-form"><div class="panel-head"><h2 id="dialog-title">Nueva meta</h2><button type="button" class="ghost" id="close-dialog" aria-label="Cerrar">✕</button></div><label>¿Qué quieres conseguir?<input id="goal-title" required maxlength="100" placeholder="Ej. Terminar mi curso de inglés"></label><div class="share-disclosure">
+  <label class="consent"><input type="checkbox" id="goal-share"> <span id="goal-share-label">Acepto mostrar mi nombre de Twitch y el título a los miembros de GEO ARMY.</span></label>
+  <p class="muted" id="goal-share-help">No escribas pesos, saldos, información de contacto ni datos de otras personas en el título. Otros miembros podrán leerlo y copiarlo. Guarda esos detalles en tus registros personales.</p>
+</div><label>Por qué es importante para ti (opcional)<textarea id="goal-description" maxlength="1200" rows="3" placeholder="Escribe lo que te motiva…"></textarea></label><div class="entry-grid"><label>Categoría<select id="goal-category"><option value="personal">Personal</option><option value="salud">Bienestar</option><option value="aprendizaje">Aprendizaje</option><option value="finanzas">Finanzas</option><option value="proyectos">Proyectos</option><option value="otros">Otros</option></select></label><label>Tipo de seguimiento<select id="goal-kind"><option value="milestone">Avances y notas</option><option value="metric">Medida numérica</option><option value="weight">Registro de peso (18+)</option></select></label></div><div id="metric-fields" class="entry-grid" hidden><label>Unidad<input id="metric-unit" maxlength="24" placeholder="páginas, dólares, horas…"></label><label>Objetivo numérico (opcional)<input id="metric-target" type="number" step="any" inputmode="decimal"></label></div><div id="weight-fields" hidden><label>Unidad de peso<select id="weight-unit"><option value="lb">Libras (lb)</option><option value="kg">Kilogramos (kg)</option></select></label><p class="muted">Puedes registrar mediciones y visualizar cambios sin objetivos sugeridos, clasificaciones ni recompensas.</p><label class="consent"><input type="checkbox" id="weight-consent"> Confirmo que tengo 18 años o más y deseo guardar voluntariamente estas mediciones en mi cuenta.</label></div><p id="form-error" role="alert" class="error" hidden></p><div class="actions dialog-actions"><button type="submit" id="save-goal">Guardar meta</button><button type="button" class="secondary" id="cancel-goal">Cancelar</button></div></form></dialog>
+<dialog id="confirm-dialog" class="dialog"><div class="panel-head"><h2 id="confirm-title">Confirmar eliminación</h2></div><p id="confirm-message"></p><div class="actions"><button id="confirm-delete" class="danger-solid" type="button">Eliminar definitivamente</button><button id="cancel-delete" class="secondary" type="button">Cancelar</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js" defer></script><script src="js/geoarmy-config.js" defer></script><script src="js/metas.js?v=20261226-1" defer></script></body></html>
