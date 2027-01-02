@@ -1,12 +1,12 @@
--- OWNER only. No new balances outside the existing wallet engine.
-create function public.ga_neon_exchange_v1(p_actor uuid,p_action text,p_request uuid default null,p_to text default null,p_receive integer default null,p_cost integer default null)
+-- PUBLIC for registered profiles. No new balances outside the existing wallet engine.
+create or replace function public.ga_neon_exchange_v1(p_actor uuid,p_action text,p_request uuid default null,p_to text default null,p_receive integer default null,p_cost integer default null)
 returns jsonb language plpgsql security definer set search_path = '' as $gx$
 declare
  src text; price integer; k text; m jsonb; a record; b record;
  d public.wallet_transactions; c public.wallet_transactions; history jsonb;
 begin
  if auth.role() is distinct from 'service_role' or p_actor is null
-    or geoarmy_owner_private.is_owner(p_actor) is not true then
+    or not exists (select 1 from public.profiles where id=p_actor) then
     raise exception 'LOCKED' using errcode='42501';
  end if;
  if p_action='history' then
@@ -54,3 +54,38 @@ end;
 $gx$;
 revoke all on function public.ga_neon_exchange_v1(uuid,text,uuid,text,integer,integer) from public, anon, authenticated;
 grant execute on function public.ga_neon_exchange_v1(uuid,text,uuid,text,integer,integer) to service_role;
+do $test$
+declare actor uuid := gen_random_uuid(); other uuid := gen_random_uuid(); rid uuid := gen_random_uuid(); hh jsonb; rr jsonb; v record;
+begin
+ begin
+ perform set_config('request.jwt.claim.role','service_role',true);
+ insert into auth.users(id,raw_app_meta_data,raw_user_meta_data) values(actor,'{"provider":"twitch"}',jsonb_build_object('provider_id','gx_test_'||actor,'user_name','gx_test_'||actor));
+ if geoarmy_owner_private.is_owner(actor) then raise exception 'unexpected OWNER'; end if;
+ perform public.wallet_apply_transaction(actor,'OWCOINS',3000,'earn','gx_rollback_test',null,null,null,'gx_test:'||actor||':ow');
+ perform public.wallet_apply_transaction(actor,'VBUCKS',10000,'earn','gx_rollback_test',null,null,null,'gx_test:'||actor||':vb');
+ for v in select * from (values ('VBUCKS',200,77),('VBUCKS',500,193),('VBUCKS',800,308),('VBUCKS',1000,385),('VBUCKS',1500,577),('VBUCKS',2000,770),('OWCOINS',500,1300),('OWCOINS',1000,2600),('OWCOINS',2000,5200)) as x(dest,qty,cost) loop
+ rid:=gen_random_uuid();
+ rr:=public.ga_neon_exchange_v1(actor,'convert',rid,v.dest,v.qty,v.cost);
+ if rr is distinct from public.ga_neon_exchange_v1(actor,'convert',rid,v.dest,v.qty,v.cost) then raise exception 'retry mismatch';end if;
+ if (select count(*) from public.wallet_transactions where profile_id=actor and source='neon_exchange_v1' and metadata->>'id'=rid::text)<>2 then raise exception 'duplicate or no movement'; end if;
+ end loop;
+ hh:=public.ga_neon_exchange_v1(actor,'history');
+ if jsonb_array_length(hh->'history')<>9 then raise exception 'history mismatch';end if;
+ begin
+ perform public.ga_neon_exchange_v1(actor,'convert',rid,'VBUCKS',200,77);raise exception 'conflict missing';
+ exception when raise_exception then if sqlerrm<>'CONFLICT' then raise;end if;end;
+ begin
+ perform public.ga_neon_exchange_v1(actor,'convert',gen_random_uuid(),'OWCOINS',490,1274);raise exception 'invalid missing';
+ exception when raise_exception then if sqlerrm<>'INVALID' then raise;end if;end;
+ begin
+ perform public.ga_neon_exchange_v1(other,'history');raise exception 'unknown user allowed';
+ exception when insufficient_privilege then if sqlerrm<>'LOCKED' then raise;end if;end;
+ update public.wallet_balances set reserved=balance where profile_id=actor and currency_code='VBUCKS';
+ begin
+ perform public.ga_neon_exchange_v1(actor,'convert',gen_random_uuid(),'OWCOINS',500,1300);raise exception 'reserve missing';
+ exception when raise_exception then if sqlerrm<>'INSUFFICIENT' then raise;end if;end;
+ raise exception 'GX_TEST_ROLLBACK_OK' using errcode='P1234';
+ exception when sqlstate 'P1234' then if sqlerrm<>'GX_TEST_ROLLBACK_OK' then raise;end if;
+ end;
+ if exists(select 1 from auth.users where id=actor) or exists(select 1 from public.wallet_transactions where profile_id=actor) then raise exception 'rollback failed';end if;
+end;$test$;
