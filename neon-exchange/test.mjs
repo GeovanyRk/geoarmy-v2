@@ -21,7 +21,7 @@ for(const enabled of [false,true]){
    'gxActor="actor";return {showExchange,gxClear}') (document,storage,()=>done++)
  const pos={available_to_redeem:1300,balance:1400,reserved:100,can_redeem:true,debt:0,pending_penalty:0}
  const positions={OWCOINS:pos,VBUCKS:pos}
- const sb={rpc:async()=>({data:false}),functions:{invoke:async(name,{body})=>{
+ const sb={auth:{getSession:async()=>({data:{session:null}})},functions:{invoke:async(name,{body})=>{
    assert(enabled)
    if(body.action==='history')return {data:{history:[]}}
    ids.push(body.id)
@@ -30,7 +30,7 @@ for(const enabled of [false,true]){
  }}}
  const run=()=>api.showExchange(sb,1,positions,'actor')
  await run();assert(panel.hidden)
- sb.rpc=async()=>({data:true})
+ sb.auth.getSession=async()=>({data:{session:{user:{id:'actor'}}}})
  await run();assert(!panel.hidden)
  const btn=panel['.gx-submit']
  for(const [i,prices] of [[77,193,308,385,577,770],[1300,2600,5200]].entries()){
@@ -60,11 +60,12 @@ const fetch=async(url,options)=>{
  body=JSON.parse(options.body);return Response.json({history:[]})
 }
 new Function('Deno','fetch',fs.readFileSync('neon-exchange/index.js','utf8'))(Deno,fetch)
-const call=(x,token='Bearer mock')=>handler(new Request('https://localhost',{method:'POST',headers:{Authorization:token},body:JSON.stringify(x)}))
+const call=(x,token='Bearer mock')=>handler(new Request('https://localhost',{method:'POST',headers:{Authorization:token},body:JSON.stringify({actor:'verified',...x})}))
 assert.equal((await call({},'')).status,401)
 auth=false;assert.equal((await call({action:'history'})).status,401);auth=true
+assert.equal((await call({action:'history',actor:'other'})).status,403)
 await call({action:'history',p_actor:'other'});assert.equal(body.p_actor,'verified')
 assert.equal((await (await call({action:'convert'})).json()).error,'INVALID')
 await call({action:'convert',id:crypto.randomUUID(),to:'VBUCKS',received:800,cost:308,p_actor:'other'})
 assert.equal(body.p_actor,'verified');assert.equal(body.p_cost,308)
-console.log('OK: syntax, owner, nine quotes, reserved funds, pending penalty, duplicate clicks, retry, session clear, Edge identity')
+console.log('OK: syntax, authenticated profile, nine quotes, reserved funds, pending penalty, duplicate clicks, retry, session clear, Edge identity')
