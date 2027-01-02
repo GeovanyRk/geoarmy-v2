@@ -14,6 +14,7 @@ Deno.serve(async (req) => {
     const {id}=await user.json();
     if(!id) return reply({},403);
     const x=await req.json();
+    if(x?.actor!==id) return reply({},403);
     const history=x?.action==='history';
     if(!history && (x?.action!=='convert'||typeof x.id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(x.id)||
       !['OWCOINS','VBUCKS'].includes(x.to)||!Number.isSafeInteger(x.received)||!Number.isSafeInteger(x.cost))) return reply({error:'INVALID'});
