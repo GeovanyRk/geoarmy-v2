@@ -15,7 +15,7 @@
   if (!city) host.append(caption);
   function paint(owner) {
     link.remove();
-    caption.textContent = '🔒 PRÓXIMAMENTE';
+    caption.textContent = 'COMPROBANDO ACCESO…';
     if (!owner) return;
     const ended = Date.now() >= Date.parse('2027-03-01T00:00:00-05:00');
     link.href = new URL('neon-city/', document.baseURI).href;
@@ -24,7 +24,7 @@
     mount.append(link);
   }
   paint(false);
-  if (!sb?.auth) return;
+  if (!sb?.auth) { caption.textContent = '🔒 PRÓXIMAMENTE'; return; }
   let revision = 0, timer;
   function reset() {
     ++revision;
@@ -38,12 +38,12 @@
       try {
         const session = await sb.auth.getSession();
         const uid = session.data?.session?.user?.id;
-        if (session.error || !uid || id !== revision) return;
+        if (session.error || !uid || id !== revision) { if(id===revision) caption.textContent='🔒 PRÓXIMAMENTE'; return; }
         const access = await fetch('https://geoarmy.duckdns.org/api/neon-city-web/v1/acceso',{
           headers:{Authorization:'Bearer '+session.data.session.access_token},credentials:'omit',
           referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(10000)
         });
-        if (!access.ok || (await access.json()).acceso!==true || id!==revision) return;
+        if (!access.ok || (await access.json()).acceso!==true || id!==revision) { if(id===revision) caption.textContent='🔒 PRÓXIMAMENTE'; return; }
         const current = await sb.auth.getSession();
         if (id === revision && !current.error && current.data?.session?.user?.id === uid) paint(true);
       } catch { if (id === revision) paint(false); }
