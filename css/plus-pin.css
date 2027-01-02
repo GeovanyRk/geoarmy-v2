@@ -110,3 +110,5 @@
 }
 
 .v3-planet-nav a.ga-plus-pin[hidden] { display: none !important; }
+
+.v3-planet-nav a.ga-plus-pin .ga-plus-pin__art{width:90%;height:90%;object-fit:contain;position:absolute;inset:5%;transform:none;max-width:none;max-height:none;}
