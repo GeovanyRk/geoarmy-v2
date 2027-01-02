@@ -306,7 +306,7 @@
   betterstack('init', { environment: 'production' });
 </script>
   <link rel="stylesheet" href="css/plus-pin.css?v=20261204-relic-hover2"/>
-  <script defer src="js/navidad-perfiles-2026.js?v=20261222"></script>
+  
   <style>
     /* Awards: emblema dorado WebP transparente, animación CSS ligera. */
     .v3-planet-nav a.ga-awards-pin{z-index:5;--mx:112%;--my:18.1%}
@@ -422,7 +422,7 @@
         <div class="v3-planet-nav" id="v3PlanetNav">
           <a id="gaMetasMainPin" href="metas.html" class="ga-metas-main-pin" hidden style="--mx:48.7%; --my:81.5%;" aria-label="Metas · Próximamente">
             <span class="v3-marker-label">Metas</span>
-            <span class="v3-marker-icon ga-metas-orb" aria-hidden="true">◎<span class="ga-metas-lock" data-ga-metas-lock>🔒</span></span>
+            <span class="v3-marker-icon ga-metas-orb" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="5" r="3"/><path d="m10 12 7-3 5 6 6 1M17 9l-5 10 8 3 2 7M12 19l-7 9M10 12l-5 5"/></svg><span class="ga-metas-lock" data-ga-metas-lock>🔒</span></span>
             <span class="v3-marker-stem"></span><span class="v3-marker-ring"></span>
           </a>
 
@@ -482,10 +482,7 @@
                imagen (zona de tierra, sin overlap con el texto "GEO ARMY" ni
                con los demás pins). No se tocó la posición al hacer la
                separación. -->
-          <a href="comunidad.html" class="ga-welcome-pin" id="gaWelcomePin" style="--mx:75.0%; --my:45.5%;" aria-label="Conoce la comunidad Geo Army">
-            <span class="v3-marker-label ga-welcome-pin__label">Comunidad</span>
-            <span class="v3-marker-icon ga-welcome-pin__symbol" aria-hidden="true">✦</span>
-          </a>
+          
           <!-- Geo Army Plus: acceso FUERA del planeta, en el espacio libre arriba-izquierda (entre One Piece y el globo). Sus --mx/--my se miden sobre
                el mismo recuadro del globo que los demás pins, así que escala con él en escritorio y móvil. Va con `hidden` y solo se muestra con GEOARMY_PLUS_PAGE_ENABLED = true
                (js/geoarmy-plus-pin.js). El estado (abierto / bloqueado) lo decide el servidor; este HTML no autoriza nada. -->
@@ -824,7 +821,7 @@
   <script defer src="js/ano-nuevo-2027-home.js?v=20261222"></script>
   <script defer src="js/ano-nuevo-2027-fx.js?v=20261222"></script>
   <script defer src="js/ano-nuevo-2027-world.js?v=20261222"></script>
-  <script defer src="js/metas-pins.js?v=20261225-2"></script>
+  <script defer src="js/metas-pins.js?v=20270102"></script>
 
   <script defer src="js/fortnite-owner-preview.js?v=20261206-public1"></script>
   <script src="js/index-racha.js?v=1"></script>
@@ -919,6 +916,6 @@
     document.addEventListener('visibilitychange',function(){if(!document.hidden)update();});
   })();
   </script>
-<script defer src="js/neon-city-owner.js?v=3"></script>
+<script defer src="js/neon-city-owner.js?v=4"></script>
 </body>
 </html>
