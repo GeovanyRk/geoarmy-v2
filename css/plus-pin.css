@@ -162,6 +162,8 @@
   z-index: 2;
 }
 @media (max-width: 560px) {
+  /* El carrusel móvil recorta su borde superior e izquierdo. Dejar margen para el flotado y el foco. */
+  .v3-planet-nav #gaPlusPin { top: calc(var(--my) + 26px); left: max(var(--mx), 32px); }
   .v3-planet-nav #gaPlusPin .ga-plus-pin__gem { width: clamp(72px, 21vw, 96px); }
 }
 @media (prefers-reduced-motion: reduce) {
