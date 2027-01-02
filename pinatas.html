@@ -40,12 +40,12 @@
     /* ===== Piñata (CSS original) ===== */
     .ti-pinata-header { max-width:720px; margin:3.5rem auto 0; padding:0 1.5rem; text-align:center; }
     .ti-pinata-header h2 { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.7rem,3.6vw,2.3rem); font-weight:700; letter-spacing:-0.02em; margin-bottom:.6rem; }
-    .ti-pinata-grid { max-width:900px; margin:2rem auto 0; padding:0 1.5rem 1rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.4rem; }
+    .ti-pinata-grid { max-width:900px; margin:2rem auto 0; padding:0 1.5rem 1rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:1.4rem; }
     .ti-pinata-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.6rem; display:flex; flex-direction:column; align-items:center; gap:14px; box-shadow:var(--card-shadow); }
-    .ti-pinata-stage { position:relative; width:100%; max-width:220px; height:240px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; isolation:isolate; }
+    .ti-pinata-stage { position:relative; width:100%; max-width:300px; height:310px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; isolation:isolate; }
     .ti-pinata-stage::before { content:""; position:absolute; left:50%; bottom:6px; z-index:-1; width:130px; height:34px; transform:translateX(-50%); background:radial-gradient(closest-side,rgba(255,210,63,.28),transparent 75%); filter:blur(4px); }
     .ti-pinata-rope { width:3px; height:26px; margin-bottom:-2px; background:repeating-linear-gradient(180deg,#7a5230,#7a5230 5px,#5c3d22 5px,#5c3d22 10px); }
-    .ti-pinata-obj { position:relative; width:100%; height:200px; filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(255,210,63,.18));
+    .ti-pinata-obj { position:relative; width:100%; height:270px; filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(255,210,63,.18));
       /* WEB: aquí iba «animation: tiPinataSwing 2.6s ease-in-out infinite». Ahora el balanceo y el golpe los mueve JavaScript con las MISMAS curvas y tiempos
          (los @keyframes se congelan si el sistema tiene «reducir movimiento»; las transiciones de abajo, no). */ }
     .ti-pinata-obj .half { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transition:transform .7s cubic-bezier(.4,-0.2,.6,1.3),opacity .6s ease; }
@@ -137,11 +137,11 @@
     var $ = function (id) { return document.getElementById(id); };
     var Q = new URLSearchParams(location.search);
 
-    /* WEB: SOLO PRESENTACIÓN. Imágenes: las MISMAS rutas del original (icons/pinata-fortnite.png, icons/pinata-ow.png). */
+    /* WEB: SOLO PRESENTACIÓN. Arte robótico NEON aprobado; WebP transparente. */
     var PINATAS = [
-      { key: 'fortnite', nombre: 'Piñata Fortnite',  art: '<img src="icons/pinata-fortnite.png" alt="Piñata Fortnite">', confeti: ['#ff2fb0', '#9b5cff', '#33e0d1', '#a6e22e', '#ffd23f'],
+      { key: 'fortnite', nombre: 'Piñata Fortnite',  art: '<img src="assets/neon/pinata-robot-fortnite.webp" alt="Piñata Fortnite">', confeti: ['#ff2fb0', '#9b5cff', '#33e0d1', '#a6e22e', '#ffd23f'],
         premios: { fn_500_vbucks: '500 V-Bucks', fn_800_vbucks: '800 V-Bucks', fn_1200_vbucks: '1,200 V-Bucks', fn_1500_vbucks: '1,500 V-Bucks' } },
-      { key: 'ow',       nombre: 'Piñata Overwatch', art: '<img src="icons/pinata-ow.png" alt="Piñata Overwatch">', confeti: ['#ff8c00', '#ffffff', '#2a2a2a', '#ffd23f'],
+      { key: 'ow',       nombre: 'Piñata Overwatch', art: '<img src="assets/neon/pinata-robot-ow.webp" alt="Piñata Overwatch">', confeti: ['#ff8c00', '#ffffff', '#2a2a2a', '#ffd23f'],
         premios: { ow_500_coins: '500 OW Coins', ow_1000_coins: '1,000 OW Coins' } }
     ];
     var VIEW = {}, provider = null;
